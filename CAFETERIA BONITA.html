@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lukca Cafetería</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Google Fonts: Montserrat, Sacramento, Open Sans, Pacifico y Dancing Script (títulos subpáginas) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&family=Sacramento&family=Pacifico&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        :root{
+            --color-cafe: #4b2b1a;
+            --color-acento: #d2a679;
+            --f-titulo: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            --f-cuerpo: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+            --f-acento: 'Sacramento', cursive;
+            --f-principal: 'Dancing Script', cursive;
+            --subpage-title-size: 4.2rem;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--f-cuerpo);
+            background: #f8f5f2;
+            color: #2c1b12;
+        }
+
+        /* LOGO */
+        .logo {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            z-index: 1200;
+            pointer-events: none;
+        }
+        .logo.absolute { position: fixed; }
+        .logo img { height: 240px; width: auto; }
+
+        /* ICONOS REDES */
+        .icons {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        /* Admin visibility helpers */
+        .admin-only{ display: none; }
+        .admin-visible{ display: block; }
+
+        .icons.hidden {
+            display: none !important;
+        }
+        /* Admin login form in the side nav */
+        #adminLoginContainer input[type=password] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #e6d6c1;
+            margin-bottom: 10px;
+        }
+        #adminLoginContainer button {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .icons i {
+            color: white;
+            font-size: 1.8rem; /* ligeramente más grande */
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #2c1b12;
+            padding: 12px; /* un poco más de área clicable */
+            border-radius: 50%;
+        }
+        .icons i:hover {
+            color: #d2a679;
+            transform: scale(1.2);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(rgba(233, 226, 226, 0.6), rgba(17, 13, 13, 0)),
+                        url('FONDO.jpeg') center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: rgb(0, 0, 0);
+        }
+
+        .hero-content h1 {
+            font-family: var(--f-acento);
+            /* responsivo: tamaño ligeramente mayor para destacar el hero */
+            font-size: clamp(3rem, 7vw, 5rem);
+            margin-bottom: 10px;
+            font-weight: 400;
+            color: #000;
+            text-shadow: 1.0px 0 #000, -1.0px 0 #000;
+            line-height: 1.0;
+        }
+
+        /* Aplicar Montserrat a los títulos principales de las subpáginas */
+        h1 {
+            font-family: var(--f-principal); /* Pacifico para títulos principales de subpáginas */
+            font-weight: 400;
+            color: #000;
+            letter-spacing: 0.4px;
+            /* responsivo para mantener legibilidad en móvil */
+            font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+            margin-top: 0.4rem;
+            margin-bottom: 0.6rem;
+            text-shadow: 0.7px 0 #000, -0.7px 0 #000;
+        }
+
+        /* Clase para subtítulos/acento usando Sacramento */
+        .subtitulo-acento {
+            font-family: var(--f-acento);
+            color: #8b5e3c;
+            font-size: 1.05rem;
+            letter-spacing: 0.4px;
+        }
+
+        .titulo-sobre {
+            font-family: var(--f-principal);
+            font-weight: 400;
+            color: #000; /* negro solicitado */
+            font-size: 2.4rem;
+            text-shadow: 0.9px 0 #000, -0.9px 0 #000;
+        }
+
+        /* Unificar tamaño de títulos de subpáginas (igual que 'Nuestro Menú') */
+        #menuSection h1,
+        #promotionsSection h1,
+        .page-title,
+        .galeria h2,
+        .titulo-sobre,
+        #hotDrinksSection h1,
+        #coldDrinksSection h1,
+        #dessertsSection h1 {
+            font-size: var(--subpage-title-size);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            font-weight: 600;
+        }
+
+        .btn-main {
+            background: #d2a679;
+            color: white;
+            border: none;
+            padding: 12px 26px;
+            font-size: 1.05rem;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        .btn-main:hover {
+            background: #c99757;
+            transform: translateY(-3px);
+        }
+
+        /* PANEL LATERAL */
+        .menu-trigger {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 100;
+            background: #d2a679;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .cart-btn {
+            position: fixed;
+            top: 25px;
+            right: 90px;
+            background: #d2a679;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            cursor: pointer;
+            z-index: 110;
+            font-size: 1.25rem;
+        }
+
+        .cart-btn i {
+            pointer-events: none;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #2c1b12;
+            color: #fff;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .nav-side {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 280px;
+            height: 100%;
+            background: #2c1b12;
+            padding: 40px 20px;
+            transition: all 0.4s ease;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .nav-side .nav-scroll {
+            overflow-y: auto;
+            flex: 1;
+            padding-right: 4px;
+        }
+
+        .nav-side .nav-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .nav-side .nav-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.18);
+            border-radius: 999px;
+        }
+
+        .nav-side .nav-scroll a {
+            display: block;
+        }
+
+        .nav-side.open { right: 0; }
+
+        .nav-side header {
+            display: flex;
+            justify-content: space-between;
+            color: #d2a679;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+        }
+
+        /* LINEA BLANCA (la que pediste) */
+        .nav-line {
+            width: 100%;
+            height: 1px;
+            background: white;
+            opacity: 0.25;
+            margin-bottom: 20px;
+        }
+
+        .nav-side a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 0;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .nav-side a i {
+            width: 25px;
+        }
+
+        .nav-side a:hover {
+            color: #d2a679;
+            padding-left: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* MENÚ */
+        #menuSection {
+            display: none;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        #menuSection h1 {
+            font-family: var(--f-principal); /* Pacifico */
+            color: #000;
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            margin-top: 40px;
+            margin-bottom: 80px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .menu-container {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            flex-wrap: wrap;
+        }
+
+        .item { text-align: center; }
+
+        .category {
+            background: #fff;
+            border-radius: 50%;
+            width: 220px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: auto;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .category img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .descripcion {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            color: #b88b5c;
+            font-weight: bold;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .btn-back {
+            background: #d2a679;
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-back:hover {
+            background: #c99757;
+            transform: translateY(-2px);
+        }
+        /* ===== MEJORA SOLO VISUAL MENÚ PRINCIPAL ===== */
+
+/* Ajuste visual: usar Pacifico en títulos de sección principales */
+#menuSection h1 {
+    font-family: var(--f-principal);
+    color: #000;
+    font-size: 5.2rem;
+    letter-spacing: 1px;
+    margin-top: 40px;
+    margin-bottom: 90px;
+    font-weight: 400;
+}
+
+/* SUBTÍTULOS DE SUBPÁGINAS */
+#hotDrinksSection,
+#coldDrinksSection,
+#dessertsSection {
+    padding-top: 130px;
+    box-sizing: border-box;
+}
+
+#hotDrinksSection {
+    /* Restaurado padding por defecto: no mover todo el contenido */
+    padding-left: 110px;
+}
+
+/* Mover sólo el texto del título hacia la derecha, sin desplazar la sección */
+.list-mode #hotDrinksSection .hot-header > div:first-child h1,
+.list-mode #coldDrinksSection .hot-header > div:first-child h1,
+.list-mode #dessertsSection .hot-header > div:first-child h1 {
+    margin-left: 380px;
+}
+
+/* Quitar la línea café de la derecha */
+.list-mode #hotDrinksSection .hot-divider,
+.list-mode #coldDrinksSection .hot-divider,
+.list-mode #dessertsSection .hot-divider {
+    display: none !important;
+}
+
+@media (max-width: 1200px) {
+    .list-mode #hotDrinksSection .hot-header > div:first-child h1,
+    .list-mode #coldDrinksSection .hot-header > div:first-child h1,
+    .list-mode #dessertsSection .hot-header > div:first-child h1 { margin-left: 180
+ mpx; }
+}
+
+@media (max-width: 900px) {
+    .list-mode #hotDrinksSection .hot-header > div:first-child h1,
+    .list-mode #coldDrinksSection .hot-header > div:first-child h1,
+    .list-mode #dessertsSection .hot-header > div:first-child h1 { margin-left: 0; }
+}
+
+#hotDrinksSection h1,
+#coldDrinksSection h1,
+#dessertsSection h1 {
+    font-family: var(--f-principal);
+    color: #000;
+    font-size: 5  rem; /* aumentado */
+    margin-top: 0;
+    margin-bottom: 50px;
+    margin-left: 0;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+/* PRODUCTOS MÁS PRO */
+.products {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.products p {
+    background: #ffffff;
+    padding: 16px 30px;
+    width: 60%;
+    border-radius: 18px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    font-size: 1.2rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+    border-left: 5px solid #d2a679;
+}
+
+.products p:hover {
+    transform: scale(1.03);
+    background: #fff8f1;
+}
+
+/* SUBTEXTO BONITO (opcional sin romper nada) */
+.products p::before {
+    content: "☕ ";
+}
+
+        /* Estilos para sección Cliente VIP integrada */
+        /* Tamaño de título igual al de 'Nuestro Menú' (4rem) - usar Pacifico para consistencia */
+        .page-title{font-family:var(--f-principal);color:#000;font-size:5.2rem;text-align:center;margin:36px 0 12px}
+        /* Ajustado: reducir espacio superior para que título y tarjeta estén más arriba */
+        .vip-card{background:linear-gradient(135deg,#fff6f0,#fff);border-radius:20px;padding:36px;border:1px solid rgba(210,166,121,0.12);box-shadow:0 22px 60px rgba(0,0,0,0.12);max-width:1200px;margin-top:6px}
+        .card-inner{display:flex;gap:22px;align-items:center}
+        .stamps-wrapper{flex:1}
+        .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:14px}
+        .stamp{width:68px;height:68px;border-radius:50%;background:linear-gradient(180deg,#fff,#f6ebe0);border:2px solid #ead2b7;display:flex;align-items:center;justify-content:center;color:#5b4033;font-weight:800;font-size:1rem;box-shadow:0 10px 22px rgba(0,0,0,0.10), inset 0 -4px 6px rgba(0,0,0,0.03);transition:transform .18s ease, box-shadow .18s ease}
+        .stamp:hover{transform:translateY(-4px);box-shadow:0 18px 30px rgba(0,0,0,0.12)}
+        .promo{width:220px;height:220px;border-radius:14px;background:url('imagenes/icono_tarjeta.jpg') center/cover no-repeat;border:1px solid rgba(0,0,0,0.06);box-shadow:0 12px 30px rgba(0,0,0,0.08);position:relative;display:flex;align-items:flex-end;justify-content:center}
+        /* .promo-label removed as requested (no text above the image) */
+        .vip-info{flex:1}
+        .vip-info .box{background:linear-gradient(180deg,#fff,#fffaf5);border-radius:14px;padding:30px;border-left:6px solid #d2a679;box-shadow:0 16px 36px rgba(0,0,0,0.08)}
+        .vip-info h3{margin:0 0 10px;color:#b88b5c;font-family:var(--f-titulo);font-size:1.15rem}
+        .vip-info p{margin:10px 0;color:#5b4033;line-height:1.6;font-size:1rem}
+        .vip-info ul{margin:8px 0 12px 20px;color:#2c1b12}
+        .vip-note{font-size:0.95rem;color:#5b4033;margin-top:12px}
+        .fidelidad-container{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:24px;align-items:center;}
+        .fidelidad-description{color:#5b4033;font-size:1.05rem;max-width:720px;margin:0 auto;line-height:1.6;}
+        .fidelidad-summary{display:grid;gap:10px;max-width:720px;margin:0 auto;color:#5b4033;font-size:1rem;}
+        .fidelidad-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px;}
+        .fidelidad-panel{width:100%;max-width:720px;margin:0 auto;text-align:left;}
+        .fidelidad-card{background:#fff;border-radius:24px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,0.12);}
+        .fidelidad-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;}
+        .fidelidad-card-subtitle{color:#b88b5c;font-weight:700;margin-bottom:6px;}
+        .fidelidad-card-meta div{color:#5b4033;margin-bottom:4px;}
+        .fidelidad-card-body{margin-top:22px;display:flex;flex-direction:column;gap:18px;}
+        .fidelidad-stamp-count{font-weight:700;font-size:1rem;color:#4b2b1a;}
+        .fidelidad-stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+        .fidelidad-stamp{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;border:1px solid #d2a679;background:#fff;color:#d2a679;}
+        .fidelidad-stamp.filled{background:#4b2b1a;color:#fff;border-color:#4b2b1a;}
+        .fidelidad-beneficio{background:#fff8f1;border:1px solid #d2a679;border-radius:16px;padding:16px;color:#4b2b1a;line-height:1.6;}
+        .fidelidad-history-section h3{margin:0 0 10px;color:#4b2b1a;}
+        .table-wrapper{overflow-x:auto;}
+        .fidelidad-table{width:100%;border-collapse:collapse;}
+        .fidelidad-table th,.fidelidad-table td{padding:12px 10px;border-bottom:1px solid rgba(76,42,19,0.1);text-align:left;color:#4b2b1a;}
+        .fidelidad-table th{color:#5b4033;font-weight:700;}
+        @media(max-width:1000px){
+            .page-title{margin:42px 0 12px;font-size:3.6rem}
+            .vip-card{margin-top:8px;padding:24px}
+            .vip-info .box{padding:20px}
+            .stamp{width:56px;height:56px}
+        }
+        @media(max-width:480px){
+            .page-title{font-size:2.6rem;margin-top:26px}
+            .vip-card{padding:18px}
+            .vip-info .box{padding:14px}
+            .stamp{width:48px;height:48px}
+        }
+
+        /* PROMOCIONES */
+        #promotionsSection { display: none; padding: 40px 20px; text-align: center; }
+        /* Título de promociones: más grande y colocado más arriba para destacarlo */
+        #promotionsSection h1 { font-family: var(--f-principal); color: #000; font-size: 5.8rem; margin-top: 36px; margin-bottom: 18px; }
+        .promotions-grid {
+            display: flex;
+            gap: 28px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 18px; /* tarjetas más cerca del título */
+        }
+        .promo-card {
+            width: 340px; /* un poco más anchas */
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.10);
+            padding: 20px;
+            text-align: left;
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+        .promo-card:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.14); }
+        .promo-card img {
+            width: 100%;
+            height: 220px; /* imagen más alta */
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .promo-card h3 { margin: 12px 0 6px; font-size: 1.4rem; color: #2c1b12; }
+        .promo-card p { margin: 0 0 10px; color: #5b4033; }
+        .promo-controls { display:flex; gap:8px; align-items:center; margin-top:8px; }
+        .promo-controls input[type=file] { display:none; }
+        .admin-badge { position: fixed; right: 18px; bottom: 18px; background: #2c1b12; color: white; padding:8px 10px; border-radius: 8px; cursor:pointer; z-index:1100; }
+        .admin-edit { display:none; }
+
+        .galeria{ padding:24px 6% 40px; text-align:center; background:linear-gradient(180deg,rgba(242,238,235,0.6),rgba(255,255,255,0)); }
+        .galeria h2{ font-size: clamp(2.2rem, 5.2vw, 4rem); color:#000; margin-bottom:22px; font-family:var(--f-principal); letter-spacing:1px }
+        .galeria .intro{ max-width:880px; margin:0 auto 18px; color:#5b4033; font-size:1.05rem }
+        .video-container{ max-width:720px; margin:auto; margin-bottom:28px; }
+        .video-container video{ width:100%; height:auto; border-radius:16px; box-shadow:0 8px 30px rgba(0,0,0,.18); }
+        .descripcion-video{ margin-top:10px; color:#5a3927; font-size:18px }
+
+        .galeria-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:18px; margin-bottom:18px; align-items:start; }
+        .galeria-grid.oculto{ display:none; }
+        /* responsive: 2 columns tablet, 1 column mobile */
+        @media(max-width:900px){ .galeria-grid{ grid-template-columns: repeat(2,1fr); } }
+        @media(max-width:480px){ .galeria-grid{ grid-template-columns: 1fr; } }
+
+        /* fade-in para fotos nuevas */
+        .galeria-item{ opacity:1; transform:translateY(0); transition: opacity .35s ease, transform .35s ease; }
+        .galeria-grid.showing .galeria-item{ opacity:1; transform:translateY(0); }
+        .galeria-grid.oculto .galeria-item{ opacity:0; transform:translateY(8px); }
+        .galeria-item{ position:relative; overflow:hidden; border-radius:14px; cursor:pointer }
+        .galeria-item img{ width:100%; height:220px; object-fit:cover; display:block; transition:transform .35s ease, filter .25s ease; }
+        .galeria-item:hover img{ transform:scale(1.06); filter:brightness(.94); }
+        .galeria-item::after{ content:''; position:absolute; inset:0; box-shadow:inset 0 -60px 40px -24px rgba(0,0,0,0.28); pointer-events:none }
+        .ver-mas{ margin-top:22px; background:#4b2e1f; color:white; border:none; padding:12px 36px; border-radius:40px; font-size:16px; cursor:pointer; transition:.25s; }
+        .ver-mas:hover{ background:#6b4226 }
+
+        /* lightbox simple */
+        .lb-overlay{ position:fixed; inset:0; background:rgba(12,8,6,0.85); display:flex; align-items:center; justify-content:center; z-index:1400; padding:24px }
+        .lb-overlay.oculto{ display:none }
+        .lb-content{ max-width:1100px; width:100%; max-height:90vh; display:flex; flex-direction:column; gap:8px; align-items:center }
+        .lb-content img{ max-width:100%; max-height:78vh; border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,0.6) }
+        .lb-caption{ color:#fff; font-size:1rem; margin-top:6px }
+        .lb-close{ position:absolute; top:18px; right:18px; background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.16); padding:8px 10px; border-radius:8px; cursor:pointer; }
+
+        @media(max-width:768px){ .galeria h2{ font-size:34px } .video-container{ max-width:100% } .galeria-item img{ height:200px } }
+
+        /* ===== SOBRE NOSOTROS (mejoras estéticas, sólo Sobre Nosotros) ===== */
+        .sobre-nosotros{ padding:56px 6%; text-align:center; background:linear-gradient(180deg,rgba(255,250,248,0.6),transparent) }
+        .titulo-sobre{ font-size:4.8rem; color:#000; font-family:var(--f-principal); margin-bottom:18px }
+        .sobre-intro{ max-width:900px; margin:0 auto 24px; color:#5b4033 }
+        .video-box iframe{ width:100%; max-width:680px; height:360px; border-radius:14px; border:none; box-shadow:0 14px 36px rgba(0,0,0,0.12); }
+        .subtitulo-video{ margin-top:12px; font-size:20px; color:#6b4226; font-weight:700 }
+        .info-lukca{ margin-top:34px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px }
+        .card{ background:#fffaf6; padding:22px; border-radius:14px; box-shadow:0 12px 30px rgba(0,0,0,0.08); transition:transform .28s ease; }
+        .card:hover{ transform:translateY(-6px) }
+        .card h3{ color:#4b2e1f; margin-bottom:10px }
+        .redes a{ display:flex; align-items:center; gap:10px; text-decoration:none; color:#4b2e1f; margin:8px 0; font-weight:600 }
+        .redes a i{ font-size:18px }
+        .redes a:hover{ color:#6b4226; transform:scale(1.03) }
+        @media(max-width:768px){ .titulo-sobre{ font-size:34px } .video-box iframe{ height:260px } }
+
+        /* ===== ESTILOS PARA TARJETAS DE MENÚ Y CARRITO ===== */
+        .products-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; justify-items:center; margin-top:30px }
+        .product-card{ background:#fff; border-radius:14px; padding:16px; width:260px; box-shadow:0 8px 20px rgba(0,0,0,0.06); text-align:center }
+        .product-card img{ width:140px; height:140px; object-fit:cover; border-radius:12px; margin-bottom:10px }
+        .product-name{ font-weight:700; color:#4b2e1f; margin-bottom:6px }
+        .product-price{ color:#6b4226; margin-bottom:8px }
+        .controls-row{ display:flex; align-items:stretch; justify-content:flex-start; gap:0; margin-top:8px }
+
+        /* Controles de cantidad: estilo compacto, fondo oscuro como en la imagen */
+        /* Controles más compactos: +/- pequeños y entrada estrecha */
+        .qty-controls{ display:flex; align-items:center; justify-content:center; gap:6px; background:#222; border-radius:6px 0 0 6px; padding:2px 4px; color:#fff; flex:0 0 auto; height:32px }
+        .qty-controls button{ width:24px; height:24px; border-radius:4px; border:none; background:transparent; color:#fff; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:0.95rem; line-height:1 }
+        .qty-controls button:active{ transform:translateY(1px) }
+        .qty-controls input{ width:30px; text-align:center; border-radius:4px; border:none; padding:0; background:transparent; color:#fff; font-weight:700; height:22px; font-size:0.88rem; font-family: var(--f-cuerpo) }
+
+        /* Botón agregar: texto por defecto, icono aparece en hover (sin JS) */
+        /* Botón agregar: ocupar espacio restante; icono aparece centrado al hacer hover */
+        /* Botón: altura igual al control, sin separación y con radio en la derecha */
+        /* Botón: altura igual al control, sin separación y con radio en la derecha; ocupa más espacio que los controles */
+        .add-btn{ background:#111; color:#fff; border:none; padding:0 18px; border-radius:0 6px 6px 0; cursor:pointer; font-weight:700; text-transform:uppercase; font-size:0.95rem; letter-spacing:0.35px; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; flex:1 1 auto; min-width:160px; height:32px; transition:background .18s ease, color .18s ease }
+        .add-btn .btn-text{ display:inline-block; opacity:1; transition:opacity .18s ease; font-family: var(--f-cuerpo); font-size:0.92rem; letter-spacing:0.25px; text-transform:uppercase; white-space:nowrap }
+        /* Icono inicialmente por debajo (desliza hacia arriba al hover) */
+        .add-btn .cart-icon{ position:absolute; left:50%; top:50%; transform:translate(-50%,12px); opacity:0; font-size:1.15rem; transition:opacity .22s ease, transform .22s ease }
+        /* al pasar el mouse el botón se vuelve un plomo oscuro (gris muy oscuro) */
+        .add-btn:hover{ background:#2b2b2b }
+        .add-btn:hover .btn-text{ opacity:0 }
+        .add-btn:hover .cart-icon{ opacity:1; transform:translate(-50%,-50%) }
+
+        /* Estilos para las vistas de lista (calientes, frías, postres) */
+        /* Restaurar padding normal en modo lista (no desplazar toda la sección) */
+        .list-mode #hotDrinksSection { text-align: left; padding: 40px 20px; }
+        .list-mode #coldDrinksSection, .list-mode #dessertsSection { text-align: left; padding: 40px 20px; }
+        .list-mode #hotDrinksSection .hot-section-inner, .list-mode #coldDrinksSection .hot-section-inner, .list-mode #dessertsSection .hot-section-inner { max-width: 1180px; margin: 0 auto; }
+        .list-mode #hotDrinksSection .hot-header, .list-mode #coldDrinksSection .hot-header, .list-mode #dessertsSection .hot-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 24px; flex-wrap: wrap; }
+        .list-mode #hotDrinksSection .hot-divider, .list-mode #coldDrinksSection .hot-divider, .list-mode #dessertsSection .hot-divider { flex: 1; display: flex; justify-content: flex-end; }
+
+        /* Asegurar que el bloque del título no tenga margen extra */
+        .list-mode #hotDrinksSection .hot-header > div:first-child { margin-left: 0 !important; }
+        .list-mode #hotDrinksSection .hot-divider span, .list-mode #coldDrinksSection .hot-divider span, .list-mode #dessertsSection .hot-divider span { display: inline-block; width: 200px; height: 2px; background: #4b2b1a; border-radius: 999px; }
+
+        @media (max-width: 900px) {
+            .list-mode #hotDrinksSection .hot-divider span, .list-mode #coldDrinksSection .hot-divider span, .list-mode #dessertsSection .hot-divider span { width: 110px; height: 2px; }
+        }
+        .list-mode #hotDrinksSection .hot-subtitle, .list-mode #coldDrinksSection .hot-subtitle, .list-mode #dessertsSection .hot-subtitle { color: #5b4033; font-size: 1rem; margin-top: 10px; max-width: 720px; }
+        .list-mode #hotDrinksSection .hot-main, .list-mode #coldDrinksSection .hot-main, .list-mode #dessertsSection .hot-main { display: flex; gap: 24px; align-items: flex-start; }
+        .list-mode #hotDrinksSection .hot-sidebar, .list-mode #coldDrinksSection .hot-sidebar, .list-mode #dessertsSection .hot-sidebar { flex: 0 0 170px; background: rgba(255,250,246,0.92); border: 1px solid rgba(76,42,19,0.12); border-radius: 28px; padding: 18px; }
+        .list-mode #hotDrinksSection .hot-sidebar ul, .list-mode #coldDrinksSection .hot-sidebar ul, .list-mode #dessertsSection .hot-sidebar ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+        .list-mode #hotDrinksSection .hot-sidebar li, .list-mode #coldDrinksSection .hot-sidebar li, .list-mode #dessertsSection .hot-sidebar li { display: flex; align-items: center; justify-content: flex-start; gap: 10px; padding: 12px 14px; border-radius: 18px; background: #fff; color: #4b2e1f; cursor: pointer; font-weight: 700; border: 1px solid rgba(76,42,19,0.08); width: 100%; }
+        .list-mode #hotDrinksSection .hot-sidebar li.active, .list-mode #coldDrinksSection .hot-sidebar li.active, .list-mode #dessertsSection .hot-sidebar li.active { background: #4b2b1a; color: #fff; }
+        .list-mode #hotDrinksSection .hot-sidebar li i, .list-mode #coldDrinksSection .hot-sidebar li i, .list-mode #dessertsSection .hot-sidebar li i { width: 24px; display: inline-flex; justify-content: center; }
+        .list-mode #hotDrinksSection .hot-products, .list-mode #coldDrinksSection .hot-products, .list-mode #dessertsSection .hot-products { width: 100%; }
+        .list-mode #hotDrinksSection .products-grid, .list-mode #coldDrinksSection .products-grid, .list-mode #dessertsSection .products-grid { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+        .list-mode #hotDrinksSection .product-card, .list-mode #coldDrinksSection .product-card, .list-mode #dessertsSection .product-card { width: 100%; display: flex; align-items: center; gap: 18px; padding: 20px; border-radius: 28px; border: 1px solid rgba(76,42,19,0.08); background: #fff; box-shadow: 0 18px 40px rgba(0,0,0,0.08); text-align: left; }
+        .list-mode #hotDrinksSection .product-card img, .list-mode #coldDrinksSection .product-card img, .list-mode #dessertsSection .product-card img { width: 140px; height: 140px; border-radius: 24px; object-fit: cover; }
+        .list-mode #hotDrinksSection .product-info, .list-mode #coldDrinksSection .product-info, .list-mode #dessertsSection .product-info { flex: 1; min-width: 0; }
+        .list-mode #hotDrinksSection .product-info .product-name, .list-mode #coldDrinksSection .product-info .product-name, .list-mode #dessertsSection .product-info .product-name { font-size: 1.45rem; margin-bottom: 8px; }
+        .list-mode #hotDrinksSection .product-text, .list-mode #coldDrinksSection .product-text, .list-mode #dessertsSection .product-text { color: #5b4033; margin-bottom: 12px; line-height: 1.5; }
+        .list-mode #hotDrinksSection .product-right, .list-mode #coldDrinksSection .product-right, .list-mode #dessertsSection .product-right { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; min-width: 180px; }
+        .list-mode #hotDrinksSection .product-price, .list-mode #coldDrinksSection .product-price, .list-mode #dessertsSection .product-price { color: #4b2b1a; font-size: 1.05rem; font-weight: 700; }
+        .list-mode #hotDrinksSection .controls-row, .list-mode #coldDrinksSection .controls-row, .list-mode #dessertsSection .controls-row { justify-content: flex-end; gap: 10px; margin-top: 0; }
+        .list-mode #hotDrinksSection .add-btn, .list-mode #coldDrinksSection .add-btn, .list-mode #dessertsSection .add-btn { min-width: 150px; height: 38px; padding: 0 18px; border-radius: 12px; }
+        .list-mode #hotDrinksSection .qty-controls, .list-mode #coldDrinksSection .qty-controls, .list-mode #dessertsSection .qty-controls { background: #2c1b12; border-radius: 10px; padding: 4px 8px; }
+        .list-mode #hotDrinksSection .qty-controls button, .list-mode #coldDrinksSection .qty-controls button, .list-mode #dessertsSection .qty-controls button { width: 28px; height: 28px; }
+        .list-mode #hotDrinksSection .qty-controls input, .list-mode #coldDrinksSection .qty-controls input, .list-mode #dessertsSection .qty-controls input { width: 40px; height: 28px; }
+        /* No ocultar logo ni botón de menú en list-mode: respetar diseño original */
+        .list-mode .cart-btn { right: 90px; top: 22px; }
+
+        @media(max-width:900px){
+            .list-mode #hotDrinksSection .hot-main, .list-mode #coldDrinksSection .hot-main, .list-mode #dessertsSection .hot-main { flex-direction: column; }
+            .list-mode #hotDrinksSection .hot-sidebar, .list-mode #coldDrinksSection .hot-sidebar, .list-mode #dessertsSection .hot-sidebar { width: 100%; flex-basis: auto; }
+            .list-mode #hotDrinksSection .hot-sidebar ul, .list-mode #coldDrinksSection .hot-sidebar ul, .list-mode #dessertsSection .hot-sidebar ul { flex-direction: row; flex-wrap: wrap; }
+            .list-mode #hotDrinksSection .hot-header, .list-mode #coldDrinksSection .hot-header, .list-mode #dessertsSection .hot-header { justify-content: center; }
+        }
+
+        @media(max-width:640px){
+            .list-mode #hotDrinksSection, .list-mode #coldDrinksSection, .list-mode #dessertsSection { padding: 22px 14px; }
+            .list-mode #hotDrinksSection .product-card, .list-mode #coldDrinksSection .product-card, .list-mode #dessertsSection .product-card { flex-direction: column; align-items: stretch; }
+            .list-mode #hotDrinksSection .product-right, .list-mode #coldDrinksSection .product-right, .list-mode #dessertsSection .product-right { align-items: stretch; }
+            .list-mode #hotDrinksSection .controls-row, .list-mode #coldDrinksSection .controls-row, .list-mode #dessertsSection .controls-row { justify-content: flex-start; }
+        }
+
+        /* La visibilidad de la galería la controla JS (hideAllSections / showGallery) */
+
+        .cart-panel{ position:fixed; right:18px; bottom:140px; width:320px; max-height:70vh; overflow:auto; background:#fff; border-radius:20px; box-shadow:0 20px 60px rgba(0,0,0,0.18); padding:16px; z-index:1200; display:none }
+        .cart-panel h4{ margin:0 0 12px; font-size:1.05rem; letter-spacing:0.3px; }
+        .cart-item{ display:flex; gap:12px; align-items:flex-start; padding:12px 0; border-bottom:1px solid rgba(0,0,0,0.05); }
+        .cart-item:last-child{ border-bottom:none; }
+        .cart-item img{ width:58px; height:58px; object-fit:cover; border-radius:14px; flex-shrink:0; }
+        .cart-item-info{ flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; }
+        .cart-item-name{ font-weight:700; color:#4b2e1f; font-size:0.98rem; }
+        .cart-item-detail{ color:#5b4033; font-size:0.9rem; }
+        .cart-item-price{ font-weight:700; color:#4b2b1a; }
+        .cart-item-subtotal{ font-size:0.92rem; color:#4b2b1a; }
+        .cart-item-actions{ display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+        .cart-item-controls{ display:flex; align-items:center; gap:6px; background:#222; border-radius:8px; padding:4px 6px; color:#fff; }
+        .cart-item-controls button{ width:30px; height:30px; border-radius:8px; border:none; background:transparent; color:#fff; font-weight:700; cursor:pointer; }
+        .cart-item-controls input{ width:40px; text-align:center; border:none; border-radius:6px; background:transparent; color:#fff; font-size:0.95rem; }
+        .cart-actions{ display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; margin-top:14px }
+        .cart-actions button{ padding:10px 14px; border-radius:14px; border:none; cursor:pointer; font-weight:700; }
+        .btn-send{ background:#2c1b12; color:#fff; }
+        .btn-clear{ background:#e6e6e6; color:#2c1b12; }
+        .btn-continue{ background:#d2a679; color:#fff; }
+        .btn-delete{ background:transparent; color:#e06b6b; border:none; padding:6px; font-size:1rem; cursor:pointer }
+        .cart-summary{ display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-weight:700; font-size:1rem; }
+        .cart-empty{ color:#5b4033; font-size:0.95rem; margin:10px 0; }
+
+        .checkout-overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.35); display:none; align-items:center; justify-content:center; padding:22px; z-index:1500; }
+        .checkout-panel{ background:#fff; border-radius:28px; width:min(520px,100%); max-height:95vh; overflow:auto; padding:24px; box-shadow:0 30px 80px rgba(0,0,0,0.25); position:relative; }
+        .checkout-close{ position:absolute; top:18px; right:18px; width:40px; height:40px; border-radius:50%; border:none; background:#fff; color:#2c1b12; font-size:1.1rem; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,0.12); }
+        .checkout-header{ margin-bottom:18px; }
+        .checkout-header h2{ margin:0 0 8px; font-size:1.6rem; color:#2c1b12; }
+        .checkout-header p{ margin:0; color:#5b4033; }
+        .checkout-step{ display:none; }
+        .checkout-step.active{ display:block; }
+        .checkout-options{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px; }
+        .checkout-option{ border:1px solid rgba(76,42,19,0.12); border-radius:18px; padding:18px; cursor:pointer; display:flex; flex-direction:column; gap:12px; transition:0.25s ease; background:#faf4ed; }
+        .checkout-option.selected{ border-color:#d2a679; background:#fff8f1; box-shadow:0 10px 20px rgba(210,166,121,0.18); }
+        .checkout-option h3{ margin:0; font-size:1rem; color:#4b2b1a; }
+        .checkout-option p{ margin:0; color:#5b4033; line-height:1.4; font-size:0.95rem; }
+        .checkout-form{ display:flex; flex-direction:column; gap:14px; margin-top:18px; }
+        .checkout-field{ display:flex; flex-direction:column; gap:6px; }
+        .checkout-field label{ font-size:0.95rem; color:#4b2b1a; font-weight:700; }
+        .checkout-field input, .checkout-field textarea{ width:100%; padding:12px 14px; border-radius:14px; border:1px solid #e6d6c1; font-size:1rem; font-family:var(--f-cuerpo); color:#2c1b12; }
+        .checkout-note-box{ background:#fff8f1; border:1px solid #d2a679; border-radius:16px; padding:14px; color:#5b4033; font-size:0.95rem; }
+        .checkout-error{ color:#b52a2a; font-size:0.92rem; min-height:1em; }
+        .checkout-summary-list{ display:flex; flex-direction:column; gap:14px; margin-top:18px; }
+        .checkout-summary-item{ display:flex; justify-content:space-between; gap:10px; padding:14px 16px; border-radius:16px; background:#faf4ed; }
+        .checkout-summary-item .summary-name{ font-weight:700; color:#4b2b1a; }
+        .checkout-summary-item .summary-detail{ color:#5b4033; font-size:0.95rem; margin-top:4px; }
+        .checkout-total-row{ display:flex; justify-content:space-between; gap:10px; padding:10px 0; color:#4b2b1a; }
+        .checkout-total-row span:last-child{ font-weight:700; }
+        .checkout-grand-total{ border-top:1px solid rgba(76,42,19,0.12); margin-top:10px; padding-top:14px; font-size:1.05rem; }
+        .checkout-actions{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:18px; }
+        .checkout-actions button{ flex:1 1 180px; padding:14px 18px; border-radius:14px; border:none; font-size:1rem; cursor:pointer; }
+        .checkout-actions .btn-secondary{ background:#e6e6e6; color:#2c1b12; }
+        .checkout-actions .btn-primary{ background:#d2a679; color:#fff; }
+        .checkout-confirmation{ text-align:center; padding:16px 0; }
+        .checkout-confirmation h3{ margin:12px 0 8px; font-size:1.4rem; color:#4b2b1a; }
+        .checkout-confirmation p{ margin:6px 0; color:#5b4033; line-height:1.5; }
+        .checkout-confirmation .checkout-confirm-detail{ margin-top:12px; background:#fff8f1; padding:14px 16px; border-radius:16px; border:1px solid #d2a679; color:#5b4033; }
+        .checkout-confirmation .checkout-confirm-detail strong{ display:block; margin-bottom:6px; }
+        @media (max-width:768px){ .cart-panel{ width:94%; right:6px; left:6px; bottom:120px; max-height:75vh; } .checkout-panel{ width:100%; padding:18px; border-radius:22px; } .checkout-options{ grid-template-columns:1fr; } }
+        @media (max-width:480px){ .checkout-field input, .checkout-field textarea{ font-size:0.98rem; } .checkout-actions button{ width:100%; } }
+        /* Toast */
+        .toast{ position:fixed; right:18px; bottom:14px; background:rgba(44,27,18,0.95); color:#fff; padding:10px 14px; border-radius:8px; box-shadow:0 8px 20px rgba(0,0,0,0.2); display:none; z-index:1300 }
+        /* Animación de fade/slide para filtrado */
+        .product-card{ transition: opacity .32s ease, transform .32s ease; }
+        .product-hidden{ opacity:0; transform:translateY(8px); pointer-events:none; }
+
+        /* Modal detalle producto */
+        .product-modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 1400; }
+        .product-modal .modal-backdrop{ position:absolute; inset:0; background: rgba(0,0,0,0.45); }
+        .product-modal .modal-panel{ position:relative; background:#fff; border-radius:16px; padding:20px; width:92%; max-width:900px; max-height:90vh; overflow:auto; z-index:2; box-shadow:0 30px 80px rgba(0,0,0,0.3); }
+        .product-modal .modal-panel img{ width:340px; max-width:100%; height:auto; border-radius:12px; }
+        .product-modal .modal-row{ display:flex; gap:18px; align-items:flex-start; }
+        .product-modal .modal-meta h2{ margin-top:0; }
+        .product-modal .sizes label, .product-modal .extras label{ display:block; margin-bottom:6px; }
+        .product-modal .modal-actions{ display:flex; gap:10px; justify-content:flex-end; margin-top:14px; }
+        .cart-item img{ width:48px; height:48px; object-fit:cover; border-radius:8px }
+        .cart-input{ width:100%; padding:8px; border-radius:8px; border:1px solid #e6d6c1; margin-top:8px }
+        /* Responsive improvements: adapt layout and sizes for tablets and phones */
+        @media (max-width: 1024px) {
+            .products-grid{ grid-template-columns: repeat(2,1fr); gap:18px }
+            .product-card{ width:320px }
+            .product-card img{ width:120px; height:120px }
+            .galeria h2{ font-size:3.2rem }
+        }
+
+        @media (max-width: 768px) {
+            .products-grid{ grid-template-columns: 1fr; gap:12px }
+            .product-card{ width:90%; max-width:360px; padding:14px }
+            .product-card img{ width:88px; height:88px }
+            .controls-row{ flex-direction:column; gap:8px; align-items:stretch }
+            .add-btn{ width:100%; padding:10px 12px; font-size:0.95rem }
+            .qty-controls{ padding:4px 6px }
+            .qty-controls button{ width:36px; height:36px }
+            .qty-controls input{ width:48px }
+            .cart-btn{ width:54px; height:54px; right:84px; font-size:1.2rem }
+            .cart-count{ right:-10px; top:-10px; width:22px; height:22px; font-size:0.75rem }
+            .cart-panel{ right:10px; bottom:150px; width:94%; max-width:340px }
+            .logo img{ height:140px }
+        }
+
+        @media (max-width: 480px) {
+            .hero{ height:auto; padding:40px 14px }
+            h1{ font-size:1.9rem }
+            .galeria h2{ font-size:2.2rem }
+            .product-card img{ width:84px; height:84px }
+            .add-btn{ font-size:0.92rem; padding:10px }
+            .logo img{ height:110px }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="logo"><img src="LOGO.png" alt="Lukca Logo"></div>
+
+    <button class="menu-trigger" onclick="toggleNav()">☰</button>
+
+    <!-- REDES -->
+    <div class="icons">
+        <a href="https://wa.me/59172477437" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.tiktok.com/@lukca_lk?_r=1&_t=ZS-9786nqFiyzE" target="_blank"><i class="fab fa-tiktok"></i></a>
+        <a href="https://www.facebook.com/share/18KoBXEfen/" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com/lucka_lk_1?igsh=Y3hnYjhvZngzNTZs" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+
+    <!-- MENÚ LATERAL (ARREGLADO) -->
+    <nav id="navSide" class="nav-side">
+        <header>
+            <span>Lukca</span>
+            <span onclick="toggleNav()" style="cursor:pointer">✕</span>
+        </header>
+
+        <div class="nav-line"></div>
+
+        <div class="nav-scroll">
+            <a id="navInicio" href="#" onclick="showHero()" style="display:none"><i class="fas fa-home"></i> Inicio</a>
+            <a href="#" onclick="showMenu()"><i class="fas fa-utensils"></i> Menú</a>
+            <a href="#" onclick="showPromotions()"><i class="fas fa-tags"></i> Promociones</a>
+            <a href="#" onclick="showClienteVIP()"><i class="fas fa-crown"></i> Tarjeta de Fidelización</a>
+            <a href="#" onclick="showGallery()"><i class="fas fa-images"></i> Galería</a>
+            <a href="#" onclick="showAbout()"><i class="fas fa-book"></i> Sobre Nosotros</a>
+            <a href="#" id="adminLink">🔐 Administrativo</a>
+            <div id="adminLoginContainer" style="display:none; padding:12px 0 0 8px;">
+                <label for="adminPassword" style="display:block; color:#fff; font-size:0.95rem; margin-bottom:6px;">Contraseña:</label>
+                <input id="adminPassword" type="password" placeholder="Contraseña" style="width: calc(100% - 16px); padding:10px; border-radius:8px; border:1px solid #e6d6c1; margin-bottom:10px;">
+                <button type="button" class="btn-main" style="width:100%; padding:10px;" onclick="submitAdminPassword()">Entrar</button>
+            </div>
+            <!-- contenedor para insertar las opciones admin cuando se desbloquea -->
+            <div id="adminMenuContainer" style="display:none; padding-left:8px; margin-top:8px"></div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero" id="heroSection">
+        <div class="hero-content">
+            <h1>Bienvenido a Lukca ♡</h1>
+            <p>Donde cada taza cuenta una historia diferente.</p>
+            <button class="btn-main" onclick="showMenu()">Revisar la carta...</button>
+        </div>
+    </div>
+
+    <!-- MENÚ -->
+    <section id="menuSection">
+
+        <h1>Nuestro Menú ♡</h1>
+
+        <div class="menu-container">
+
+            <div class="item" onclick="showHotDrinks()">
+                <div class="category">
+                    <img src="imagenes/icono_cafe.jpg" alt="Bebidas Calientes" loading="lazy" onerror="this.style.opacity=0.6">
+                </div>
+                <p class="descripcion">Bebidas Calientes</p>
+            </div>
+
+            <div class="item" onclick="showColdDrinks()">
+                <div class="category">
+                    <img src="imagenes/icono_frio.jpg" alt="Bebidas Frías" loading="lazy" onerror="this.style.opacity=0.6">
+                </div>
+                <p class="descripcion">Bebidas Frías</p>
+            </div>
+            <div class="item" onclick="showDesserts()">
+                <div class="category">
+                    <img src="imagenes/icono_postre.jpg" alt="Postres" loading="lazy" onerror="this.style.opacity=0.6">
+                </div>
+                <p class="descripcion">Postres</p>
+            </div>
+
+        </div>
+
+        <div class="btn-container">
+            <button class="btn-back" onclick="showHero()">Volver al inicio</button>
+        </div>
+
+    </section>
+
+    <!-- SECCIÓN ADMIN: TARJETA DE FIDELIZACIÓN -->
+    <section id="adminVipSection" style="display:none; text-align:left; padding:30px 20px;">
+        <h1 class="page-title">Tarjeta de Fidelización</h1>
+        <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:24px;">
+            <div>
+                <div class="card" style="padding:24px;">
+                    <h3>Buscar cliente</h3>
+                    <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+                        <input id="vipCarnetInput" placeholder="N.º de carnet" style="flex:1; min-width:160px; padding:10px; border-radius:8px; border:1px solid #e6d6c1">
+                        <button class="btn-main" onclick="searchVipClient()">Buscar</button>
+                    </div>
+                    <div id="vipSearchMessage" class="checkout-error" style="margin-bottom:12px; min-height:1.3rem;"></div>
+                    <div id="vipClientInfo" style="display:none; background:#fff; padding:16px; border-radius:16px; box-shadow:0 12px 30px rgba(0,0,0,0.08);">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+                            <div>
+                                <div id="vipName" style="font-weight:700; font-size:1.1rem; color:#4b2e1f"></div>
+                                <div id="vipCarnet" style="color:#5b4033; margin-top:6px"></div>
+                                <div id="vipPhone" style="color:#5b4033; margin-top:4px"></div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div id="vipStampCounter" style="font-weight:800; color:#4b2b1a; font-size:1.1rem;">0/10</div>
+                                <div style="color:#5b4033; font-size:0.95rem; margin-top:4px;">Sellos</div>
+                            </div>
+                        </div>
+                        <div id="vipStamps" style="margin-top:16px; display:grid; grid-template-columns:repeat(5,1fr); gap:10px"></div>
+                    </div>
+                    <div id="vipAdminActions" style="display:none; margin-top:18px;">
+                        <button class="btn-main" onclick="addVipStamp()">Agregar sello</button>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="card" style="padding:24px; margin-bottom:24px;">
+                    <h3>Registrar consumo</h3>
+                    <div style="display:flex; flex-direction:column; gap:14px;">
+                        <label style="font-weight:700; color:#4b2e1f;">Producto:</label>
+                        <select id="vipProductSelect" style="width:100%; padding:12px; border-radius:12px; border:1px solid #e6d6c1"></select>
+                        <label style="font-weight:700; color:#4b2e1f;">Monto (Bs):</label>
+                        <input id="vipAmount" type="number" min="0" step="0.01" style="width:100%; padding:12px; border-radius:12px; border:1px solid #e6d6c1">
+                        <label style="font-weight:700; color:#4b2e1f;">Fecha:</label>
+                        <input id="vipDate" type="date" style="width:100%; padding:12px; border-radius:12px; border:1px solid #e6d6c1">
+                        <div>
+                            <button class="btn-main" onclick="addVipConsumption()">Registrar consumo</button>
+                        </div>
+                        <div id="vipAdminConsumptionMessage" class="checkout-error" style="min-height:1.2rem;"></div>
+                    </div>
+                </div>
+                <div class="card" style="padding:24px;">
+                    <h3>Historial de consumos</h3>
+                    <div style="overflow-x:auto;">
+                        <table id="vipHistoryTable" style="width:100%; border-collapse:collapse; font-size:0.95rem; min-width:420px;">
+                            <thead>
+                                <tr style="text-align:left; color:#5b4033"><th>Fecha</th><th>Producto</th><th>Monto</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="margin-top:18px; text-align:right;">
+            <button class="btn-back" onclick="exitAdminVip()">Volver</button>
+        </div>
+    </section>
+
+    <!-- PROMOCIONES -->
+    <section id="promotionsSection">
+        <h1>Promociones ♡</h1>
+        <div class="promotions-grid" id="promotionsGrid">
+            <!-- Cards se generarán por JS -->
+        </div>
+        <div style="text-align:center; margin-top:30px;">
+            <button class="btn-back" onclick="showMenu()">Volver al menú</button>
+        </div>
+    </section>
+
+    <!-- SECCIÓN INTEGRADA: TARJETA DE FIDELIZACIÓN -->
+    <section id="clienteVipSection" style="display:none; text-align:center; padding:40px 20px;">
+        <div class="fidelidad-container">
+            <div id="fidelidadIntro">
+                <h1 class="page-title">Tarjeta de Fidelización</h1>
+                <p class="fidelidad-description">Acumula tus compras y disfruta de una recompensa.</p>
+                <div class="fidelidad-summary">
+                    <p>Por cada consumo mayor a 8 Bs obtienes 1 sello.</p>
+                    <p>Completa 10 sellos y recibe 1 café gratis.</p>
+                </div>
+                <div class="fidelidad-actions">
+                    <button class="btn-main" onclick="openCreateCard()">Crear mi tarjeta</button>
+                    <button class="btn-clear" onclick="openConsultCard()">Consultar mi tarjeta</button>
+                </div>
+            </div>
+
+            <div id="fidelidadCreate" class="fidelidad-panel" style="display:none;">
+                <h2>Crear mi tarjeta</h2>
+                <div class="checkout-field">
+                    <label for="createName">Nombre completo</label>
+                    <input id="createName" type="text" placeholder="María Fernanda">
+                </div>
+                <div class="checkout-field">
+                    <label for="createCarnet">N.º de carnet</label>
+                    <input id="createCarnet" type="text" placeholder="12345">
+                </div>
+                <div class="checkout-field">
+                    <label for="createPhone">Número de celular</label>
+                    <input id="createPhone" type="tel" placeholder="67234567">
+                </div>
+                <div class="checkout-error" id="fidelidadCreateError"></div>
+                <div class="checkout-actions">
+                    <button class="btn-secondary" onclick="resetFidelidadView()">← Volver</button>
+                    <button class="btn-primary" onclick="createClientCard()">Crear mi tarjeta</button>
+                </div>
+            </div>
+
+            <div id="fidelidadConsult" class="fidelidad-panel" style="display:none;">
+                <h2>Consultar mi tarjeta</h2>
+                <div class="checkout-field">
+                    <label for="consultCarnet">N.º de carnet</label>
+                    <input id="consultCarnet" type="text" placeholder="12345">
+                </div>
+                <div class="checkout-error" id="fidelidadConsultError"></div>
+                <div class="checkout-actions">
+                    <button class="btn-secondary" onclick="resetFidelidadView()">← Volver</button>
+                    <button class="btn-primary" onclick="consultClientCard()">Consultar</button>
+                </div>
+            </div>
+
+            <div id="fidelidadCardView" class="fidelidad-panel" style="display:none;">
+                <div class="fidelidad-card">
+                    <div class="fidelidad-card-header">
+                        <div>
+                            <div class="fidelidad-card-subtitle">LUCCA CAFETERÍA</div>
+                            <h2 class="page-title" style="font-size:2.8rem; margin:0;">Mi Tarjeta de Fidelización</h2>
+                        </div>
+                        <div class="fidelidad-card-meta">
+                            <div id="cardName"></div>
+                            <div id="cardCarnet"></div>
+                            <div id="cardPhone"></div>
+                        </div>
+                    </div>
+                    <div class="fidelidad-card-body">
+                        <div class="fidelidad-stamp-count" id="fidelidadStampCount"></div>
+                        <div id="fidelidadStamps" class="fidelidad-stamps"></div>
+                        <div class="fidelidad-beneficio" id="fidelidadBeneficio"></div>
+                        <div class="fidelidad-history-section">
+                            <h3>Historial</h3>
+                            <div class="table-wrapper">
+                                <table class="fidelidad-table">
+                                    <thead>
+                                        <tr><th>Producto</th><th>Monto</th><th>Fecha</th></tr>
+                                    </thead>
+                                    <tbody id="fidelidadHistoryBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="checkout-actions" style="margin-top:18px; justify-content:flex-start;">
+                        <button class="btn-secondary" onclick="resetFidelidadView()">← Volver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN INTEGRADA: GALERÍA -->
+    <section id="gallerySection" style="display:none; text-align:center;">
+        <section class="galeria">
+            <h2>Galería ♡</h2>
+            <p class="intro">Pequeños rincones, grandes momentos — descubre nuestra cafetería y su ambiente.</p>
+            <div class="video-container">
+                <video controls preload="metadata">
+                    <source src="imagenes/video%20lukca.mp4" type="video/mp4">
+                    Tu navegador no soporta reproducción de video.
+                </video>
+                <p class="descripcion-video">📍 Cómo llegar a la Cafetería Lukca y vivir una experiencia única. ☕✨</p>
+            </div>
+
+            <div class="galeria-grid">
+                <figure class="galeria-item"><img src="imagenes/lugar_cafeteria1.jpg" alt="Lukca - sala 1" loading="lazy" onerror="this.style.opacity=0.6"></figure>
+                <figure class="galeria-item"><img src="imagenes/lugar_cafeteria2.jpg" alt="Lukca - sala 2" loading="lazy" onerror="this.style.opacity=0.6"></figure>
+                <figure class="galeria-item"><img src="imagenes/lugar_cafeteria3.jpg" alt="Lukca - sala 3" loading="lazy" onerror="this.style.opacity=0.6"></figure>
+            </div>
+
+            <div id="fotosExtras" class="galeria-grid oculto">
+                <figure class="galeria-item"><img src="imagenes/lugar_cafeteria4.jpg" alt="Lukca - sala 4" loading="lazy" onerror="this.style.opacity=0.6"></figure>
+                <figure class="galeria-item"><img src="imagenes/lugar_cafeteria5.jpg" alt="Lukca - sala 5" loading="lazy" onerror="this.style.opacity=0.6"></figure>
+                <figure class="galeria-item"><img src="imagenes/lugar_cafeteria1.jpg" alt="Lukca - sala 1" loading="lazy" onerror="this.style.opacity=0.6"></figure>
+            </div>
+
+            <div id="masFotos" class="galeria-grid oculto">
+                <figure class="galeria-item"><img src="imagenes/lugar_cafeteria2.jpg" alt="Lukca - detalle" loading="lazy" onerror="this.style.opacity=0.6"></figure>
+                <figure class="galeria-item"><img src="imagenes/lugar_cafeteria3.jpg" alt="Lukca - detalle" loading="lazy" onerror="this.style.opacity=0.6"></figure>
+                <figure class="galeria-item"><img src="imagenes/lugar_cafeteria4.jpg" alt="Lukca - detalle" loading="lazy" onerror="this.style.opacity=0.6"></figure>
+                <figure class="galeria-item"><img src="imagenes/lugar_cafeteria5.jpg" alt="Lukca - detalle" loading="lazy" onerror="this.style.opacity=0.6"></figure>
+                <figure class="galeria-item"><img src="imagenes/lugar_cafeteria1.jpg" alt="Lukca - detalle" loading="lazy" onerror="this.style.opacity=0.6"></figure>
+                <figure class="galeria-item"><img src="imagenes/lugar_cafeteria2.jpg" alt="Lukca - detalle" loading="lazy" onerror="this.style.opacity=0.6"></figure>
+            </div>
+
+            <button id="btnFotos" class="ver-mas" onclick="mostrarFotos()">Ver más fotos →</button>
+        </section>
+
+        <!-- lightbox simple -->
+        <div id="lightbox" class="lb-overlay oculto" aria-hidden="true">
+            <button class="lb-close" onclick="closeLightbox()">✕</button>
+            <div class="lb-content">
+                <img id="lbImage" src="" alt="">
+                <div id="lbCaption" class="lb-caption"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SECCIÓN INTEGRADA: SOBRE NOSOTROS -->
+    <section id="aboutSection" style="display:none; text-align:center;">
+        <section class="sobre-nosotros">
+            <h2 class="titulo-sobre">Sobre nosotros ♡</h2>
+            <div class="video-box">
+                <iframe src="https://www.youtube.com/embed/5sN2d8L5K9Y" allowfullscreen></iframe>
+                <p class="subtitulo-video">Conoce nuestra historia ☕✨</p>
+            </div>
+
+            <div class="info-lukca">
+                <div class="card">
+                    <h3>🕒 Horarios</h3>
+                    <p>Lunes a viernes: 4:00 PM - 11:00 PM</p>
+                    <p>Sábados y domingos: 1:00 PM - 11:00 PM</p>
+                </div>
+
+                <div class="card">
+                    <h3>📍 Visítanos</h3>
+                    <p>Oruro, Bolivia</p>
+                    <a class="map-link" href="https://maps.app.goo.gl/Ef4xbCLHHmFvXbhg8?g_st=aw" target="_blank">Abrir en Google Maps 📌</a>
+                </div>
+
+                <div class="card redes">
+                    <h3>📲 Síguenos</h3>
+                    <a href="https://wa.me/591 72477437" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                    <a href="https://www.instagram.com/lucka_lk_1?igsh=Y3hnYjhvZngzNTZs" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                    <a href="https://www.tiktok.com/@lukca_lk?_r=1&_t=ZS-9786nqFiyzE" target="_blank"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+                    <a href="https://www.facebook.com/share/18KoBXEfen/" target="_blank"><i class="fa-brands fa-facebook"></i> Facebook</a>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <section id="hotDrinksSection" style="display:none; text-align:center;">
+        <div class="hot-section-inner">
+            <div class="hot-header">
+                <div>
+                    <h1>Bebidas Calientes ♡</h1>
+                    <div class="hot-subtitle">Selecciona tu bebida favorita y ajusta la cantidad antes de añadir al carrito.</div>
+                </div>
+                <div class="hot-divider"><span></span></div>
+            </div>
+
+            <div class="hot-main">
+                <aside class="hot-sidebar">
+                    <ul>
+                        <li class="active" data-cat="todas" onclick="selectCategory('hotDrinksSection','todas', this)"><i class="fas fa-fire"></i> Todas</li>
+                        <li data-cat="cafe" onclick="selectCategory('hotDrinksSection','cafe', this)"><i class="fas fa-mug-hot"></i> Café</li>
+                        <li data-cat="capuccinos" onclick="selectCategory('hotDrinksSection','capuccinos', this)"><i class="fas fa-heart"></i> Capuccinos</li>
+                        <li data-cat="lattes" onclick="selectCategory('hotDrinksSection','lattes', this)"><i class="fas fa-coffee"></i> Lattes</li>
+                        <li data-cat="mokas" onclick="selectCategory('hotDrinksSection','mokas', this)"><i class="fas fa-bolt"></i> Mokas</li>
+                        <li data-cat="chocolate" onclick="selectCategory('hotDrinksSection','chocolate', this)"><i class="fas fa-chocolate"></i> Chocolate</li>
+                    </ul>
+                </aside>
+
+                <div class="hot-products">
+                    <div class="products-grid" id="hotGrid">
+                        <div class="product-card" data-id="hot1" data-category="cafe">
+                            <img src="imagenes/icono_cafe.jpg" alt="Americano">
+                                    <div class="product-info">
+                                <div class="product-name">Café Americano</div>
+                                <div class="product-text">Café de filtro preparado con granos seleccionados.</div>
+                            </div>
+                            <div class="product-right">
+                                <div class="product-price">10 Bs</div>
+                                <div class="controls-row">
+                                    <div class="qty-controls">
+                                        <button onclick="changeQty('hot1', -1)">-</button>
+                                        <input id="qty-hot1" type="number" value="1" min="1">
+                                        <button onclick="changeQty('hot1', 1)">+</button>
+                                    </div>
+                                    <button class="add-btn" onclick="addToCart('hot1')"><span class="btn-text">AÑADIR</span><i class="fas fa-shopping-cart cart-icon" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-id="hot2" data-category="capuccinos">
+                            <img src="imagenes/icono_cafe.jpg" alt="Capuccino">
+                            <div class="product-info">
+                                <div class="product-name">Capuccino</div>
+                                <div class="product-text">Crema y espuma perfecta para tu pausa dulce.</div>
+                            </div>
+                            <div class="product-right">
+                                <div class="product-price">15 Bs</div>
+                                <div class="controls-row">
+                                    <div class="qty-controls">
+                                        <button onclick="changeQty('hot2', -1)">-</button>
+                                        <input id="qty-hot2" type="number" value="1" min="1">
+                                        <button onclick="changeQty('hot2', 1)">+</button>
+                                    </div>
+                                    <button class="add-btn" onclick="addToCart('hot2')"><span class="btn-text">AÑADIR</span><i class="fas fa-shopping-cart cart-icon" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card" data-id="hot3" data-category="lattes">
+                            <img src="imagenes/icono_cafe.jpg" alt="Latte">
+                            <div class="product-info">
+                                <div class="product-name">Latte</div>
+                                <div class="product-text">Suave mezcla de café y leche.</div>
+                            </div>
+                            <div class="product-right">
+                                <div class="product-price">14 Bs</div>
+                                <div class="controls-row">
+                                    <div class="qty-controls">
+                                        <button onclick="changeQty('hot3', -1)">-</button>
+                                        <input id="qty-hot3" type="number" value="1" min="1">
+                                        <button onclick="changeQty('hot3', 1)">+</button>
+                                    </div>
+                                    <button class="add-btn" onclick="addToCart('hot3')"><span class="btn-text">AÑADIR</span><i class="fas fa-shopping-cart cart-icon" aria-hidden="true"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="btn-back" onclick="showMenu()">Volver al menú</button>
+    </section>
+
+<!-- SUBSECCIÓN BEBIDAS FRÍAS -->
+<section id="coldDrinksSection" style="display:none; text-align:center;">
+    <div class="hot-section-inner">
+        <div class="hot-header">
+            <div>
+                <h1>Bebidas Frías ♡</h1>
+                <div class="hot-subtitle">Refresca tu día con nuestras bebidas frías. Ajusta cantidad y añade al carrito.</div>
+            </div>
+            <div class="hot-divider"><span></span></div>
+        </div>
+
+        <div class="hot-main">
+            <aside class="hot-sidebar">
+                <ul>
+                    <li class="active" data-cat="todas" onclick="selectCategory('coldDrinksSection','todas', this)"><i class="fas fa-snowflake"></i> Todas</li>
+                    <li data-cat="smoothies" onclick="selectCategory('coldDrinksSection','smoothies', this)"><i class="fas fa-wine-glass-alt"></i> Smoothies</li>
+                    <li data-cat="jugos" onclick="selectCategory('coldDrinksSection','jugos', this)"><i class="fas fa-apple-alt"></i> Jugos</li>
+                    <li data-cat="frappes" onclick="selectCategory('coldDrinksSection','frappes', this)"><i class="fas fa-ice-cream"></i> Frappés</li>
+                    <li data-cat="batidos" onclick="selectCategory('coldDrinksSection','batidos', this)"><i class="fas fa-blender"></i> Batidos</li>
+                </ul>
+            </aside>
+
+            <div class="hot-products">
+                <div class="products-grid" id="coldGrid">
+                    <div class="product-card" data-id="cold1" data-category="frappes">
+                        <img src="imagenes/icono_frio.jpg" alt="Frappuccino">
+                        <div class="product-info">
+                            <div class="product-name">Frappuccino</div>
+                            <div class="product-text">Delicioso frappé con crema y topping.</div>
+                        </div>
+                        <div class="product-right">
+                            <div class="product-price">18 Bs</div>
+                            <div class="controls-row">
+                                <div class="qty-controls">
+                                    <button onclick="changeQty('cold1', -1)">-</button>
+                                    <input id="qty-cold1" type="number" value="1" min="1">
+                                    <button onclick="changeQty('cold1', 1)">+</button>
+                                </div>
+                                <button class="add-btn" onclick="addToCart('cold1')"><span class="btn-text">AÑADIR</span><i class="fas fa-shopping-cart cart-icon" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-id="cold2" data-category="jugos">
+                        <img src="imagenes/icono_frio.jpg" alt="Jugo Natural">
+                        <div class="product-info">
+                            <div class="product-name">Jugo Natural</div>
+                            <div class="product-text">Jugo recién exprimido de frutas de temporada.</div>
+                        </div>
+                        <div class="product-right">
+                            <div class="product-price">12 Bs</div>
+                            <div class="controls-row">
+                                <div class="qty-controls">
+                                    <button onclick="changeQty('cold2', -1)">-</button>
+                                    <input id="qty-cold2" type="number" value="1" min="1">
+                                    <button onclick="changeQty('cold2', 1)">+</button>
+                                </div>
+                                <button class="add-btn" onclick="addToCart('cold2')"><span class="btn-text">AÑADIR</span><i class="fas fa-shopping-cart cart-icon" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-id="cold3" data-category="batidos">
+                        <img src="imagenes/icono_frio.jpg" alt="Milkshake">
+                        <div class="product-info">
+                            <div class="product-name">Milkshake</div>
+                            <div class="product-text">Batido cremoso con tu sabor favorito.</div>
+                        </div>
+                        <div class="product-right">
+                            <div class="product-price">16 Bs</div>
+                            <div class="controls-row">
+                                <div class="qty-controls">
+                                    <button onclick="changeQty('cold3', -1)">-</button>
+                                    <input id="qty-cold3" type="number" value="1" min="1">
+                                    <button onclick="changeQty('cold3', 1)">+</button>
+                                </div>
+                                <button class="add-btn" onclick="addToCart('cold3')"><span class="btn-text">AÑADIR</span><i class="fas fa-shopping-cart cart-icon" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="btn-back" onclick="showMenu()">Volver al menú</button>
+</section>
+
+<!-- SUBSECCIÓN POSTRES -->
+<section id="dessertsSection" style="display:none; text-align:center;">
+    <div class="hot-section-inner">
+        <div class="hot-header">
+            <div>
+                <h1>Postres ♡</h1>
+                <div class="hot-subtitle">Dulces caseros para acompañar tu bebida favorita.</div>
+            </div>
+            <div class="hot-divider"><span></span></div>
+        </div>
+
+        <div class="hot-main">
+            <aside class="hot-sidebar">
+                <ul>
+                    <li class="active" data-cat="todas" onclick="selectCategory('dessertsSection','todas', this)"><i class="fas fa-birthday-cake"></i> Todas</li>
+                    <li data-cat="tortas" onclick="selectCategory('dessertsSection','tortas', this)"><i class="fas fa-cheese"></i> Tortas</li>
+                    <li data-cat="cheesecakes" onclick="selectCategory('dessertsSection','cheesecakes', this)"><i class="fas fa-cookie-bite"></i> Cheesecakes</li>
+                    <li data-cat="brownies" onclick="selectCategory('dessertsSection','brownies', this)"><i class="fas fa-ice-cream"></i> Brownies</li>
+                </ul>
+            </aside>
+
+            <div class="hot-products">
+                <div class="products-grid" id="dessertGrid">
+                    <div class="product-card" data-id="des1" data-category="tortas">
+                        <img src="imagenes/icono_postre.jpg" alt="Torta de Chocolate">
+                        <div class="product-info">
+                            <div class="product-name">Torta de Chocolate</div>
+                            <div class="product-text">Esponjosa y con cobertura de chocolate.</div>
+                        </div>
+                        <div class="product-right">
+                            <div class="product-price">20 Bs</div>
+                            <div class="controls-row">
+                                <div class="qty-controls">
+                                    <button onclick="changeQty('des1', -1)">-</button>
+                                    <input id="qty-des1" type="number" value="1" min="1">
+                                    <button onclick="changeQty('des1', 1)">+</button>
+                                </div>
+                                <button class="add-btn" onclick="addToCart('des1')"><span class="btn-text">AÑADIR</span><i class="fas fa-shopping-cart cart-icon" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-id="des2" data-category="cheesecakes">
+                        <img src="imagenes/icono_postre.jpg" alt="Cheesecake">
+                        <div class="product-info">
+                            <div class="product-name">Cheesecake</div>
+                            <div class="product-text">Cremoso con base de galleta.</div>
+                        </div>
+                        <div class="product-right">
+                            <div class="product-price">22 Bs</div>
+                            <div class="controls-row">
+                                <div class="qty-controls">
+                                    <button onclick="changeQty('des2', -1)">-</button>
+                                    <input id="qty-des2" type="number" value="1" min="1">
+                                    <button onclick="changeQty('des2', 1)">+</button>
+                                </div>
+                                <button class="add-btn" onclick="addToCart('des2')"><span class="btn-text">AÑADIR</span><i class="fas fa-shopping-cart cart-icon" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-id="des3" data-category="brownies">
+                        <img src="imagenes/icono_postre.jpg" alt="Brownie">
+                        <div class="product-info">
+                            <div class="product-name">Brownie</div>
+                            <div class="product-text">Chocolate intenso y textura húmeda.</div>
+                        </div>
+                        <div class="product-right">
+                            <div class="product-price">12 Bs</div>
+                            <div class="controls-row">
+                                <div class="qty-controls">
+                                    <button onclick="changeQty('des3', -1)">-</button>
+                                    <input id="qty-des3" type="number" value="1" min="1">
+                                    <button onclick="changeQty('des3', 1)">+</button>
+                                </div>
+                                <button class="add-btn" onclick="addToCart('des3')"><span class="btn-text">AÑADIR</span><i class="fas fa-shopping-cart cart-icon" aria-hidden="true"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="btn-back" onclick="showMenu()">Volver al menú</button>
+</section>
+
+<!-- Botón y panel de carrito -->
+    <div class="cart-panel" id="cartPanel">
+        <h4>Tu pedido</h4>
+        <div id="cartItems"></div>
+        <div class="cart-empty" id="cartEmpty">El carrito está vacío.</div>
+        <div class="cart-summary">Total: <strong id="cartTotal">0 Bs</strong></div>
+        <div class="cart-actions">
+            <button class="btn-clear" onclick="clearCart()">Vaciar</button>
+            <button class="btn-continue" onclick="openCheckout()">Continuar</button>
+        </div>
+    </div>
+    <div class="cart-btn" id="cartBtn" onclick="toggleCart()" title="Ver carrito">
+        <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+        <div class="cart-count" id="cartCount">0</div>
+    </div>
+
+    <div id="checkoutOverlay" class="checkout-overlay">
+        <div class="checkout-panel">
+            <button class="checkout-close" onclick="closeCheckout()" aria-label="Cerrar">✕</button>
+            <div class="checkout-header">
+                <div class="checkout-step-label">Paso <span id="checkoutStepNumber">1</span> de 4</div>
+                <h2 id="checkoutTitle">¿Cómo quieres recibir tu pedido?</h2>
+                <p id="checkoutSubtitle">Selecciona una opción para continuar.</p>
+            </div>
+
+            <div class="checkout-step active" data-step="1">
+                <div class="checkout-options">
+                    <div id="pickupOption" class="checkout-option" onclick="setCheckoutType('pickup')">
+                        <h3>📍 Recoger en cafetería</h3>
+                        <p>Ven a buscar tu pedido directamente en LUCCA CAFETERÍA.</p>
+                    </div>
+                    <div id="deliveryOption" class="checkout-option" onclick="setCheckoutType('delivery')">
+                        <h3>🛵 Delivery</h3>
+                        <p>Te entregamos el pedido en la dirección que elijas.</p>
+                    </div>
+                </div>
+                <div class="checkout-actions">
+                    <button class="btn-secondary" onclick="closeCheckout()">← Volver</button>
+                    <button class="btn-primary" onclick="goToCheckoutStep(2)">Continuar</button>
+                </div>
+            </div>
+
+            <div class="checkout-step" data-step="2">
+                <div class="checkout-form">
+                    <div class="checkout-field">
+                        <label for="checkoutName">Nombre completo</label>
+                        <input id="checkoutName" type="text" placeholder="María Fernanda" oninput="saveCheckoutField('name', this.value)">
+                    </div>
+                    <div class="checkout-field">
+                        <label for="checkoutPhone">Número de celular</label>
+                        <input id="checkoutPhone" type="tel" placeholder="67234567" oninput="saveCheckoutField('phone', this.value)">
+                    </div>
+                    <div id="deliveryFields">
+                        <div class="checkout-field">
+                            <label for="checkoutAddress">Dirección</label>
+                            <input id="checkoutAddress" type="text" placeholder="Calle Aroma #123" oninput="saveCheckoutField('address', this.value)">
+                        </div>
+                        <div class="checkout-field">
+                            <label for="checkoutReference">Referencia (opcional)</label>
+                            <input id="checkoutReference" type="text" placeholder="Frente a la plaza" oninput="saveCheckoutField('reference', this.value)">
+                        </div>
+                    </div>
+                    <div class="checkout-note-box" id="checkoutPickupInfo" style="display:none;">
+                        <strong>📍 LUCCA CAFETERÍA</strong>
+                        <span id="checkoutCafeAddress">Oruro, Bolivia</span>
+                        <span>Tiempo estimado de preparación: 20 min</span>
+                    </div>
+                    <div class="checkout-error" id="checkoutStepError"></div>
+                </div>
+                <div class="checkout-actions">
+                    <button class="btn-secondary" onclick="goToCheckoutStep(1)">← Volver</button>
+                    <button class="btn-primary" onclick="confirmCheckoutStep2()">Continuar</button>
+                </div>
+            </div>
+
+            <div class="checkout-step" data-step="3">
+                <div class="checkout-summary-list" id="checkoutSummaryItems"></div>
+                <div class="checkout-total-row"><span>Subtotal</span><span id="checkoutSubtotalText">0 Bs</span></div>
+                <div class="checkout-total-row" id="checkoutDeliveryRow"><span>Delivery</span><span id="checkoutDeliveryText">5 Bs</span></div>
+                <div class="checkout-total-row checkout-grand-total"><span>TOTAL</span><span id="checkoutTotalText">0 Bs</span></div>
+                <div class="checkout-note-box"><strong>Método de pago</strong><span id="checkoutPaymentMethodText">Pago al recibir</span></div>
+                <div class="checkout-error" id="checkoutSummaryError"></div>
+                <div class="checkout-actions">
+                    <button class="btn-secondary" onclick="goToCheckoutStep(2)">← Volver</button>
+                    <button class="btn-primary" onclick="confirmOrder()">Confirmar pedido</button>
+                </div>
+            </div>
+
+            <div class="checkout-step" data-step="4">
+                <div class="checkout-confirmation">
+                    <div style="font-size:3rem;">✓</div>
+                    <h3>¡Pedido confirmado!</h3>
+                    <p id="checkoutConfirmMessage">Tu pedido fue enviado a la cafetería.</p>
+                    <div class="checkout-confirm-detail" id="checkoutConfirmDetails"></div>
+                </div>
+                <div class="checkout-actions">
+                    <button class="btn-primary" onclick="finishCheckout()">Volver al inicio</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<div class="toast" id="toast"></div>
+<!-- Modal detalle producto -->
+<div class="product-modal" id="productModal" aria-hidden="true">
+    <div class="modal-backdrop" onclick="closeProductModal()"></div>
+    <div class="modal-panel" role="dialog" aria-modal="true">
+        <div style="display:flex; justify-content:flex-end"><button onclick="closeProductModal()" style="background:transparent;border:none;font-size:1.4rem;cursor:pointer">&times;</button></div>
+        <div class="modal-row">
+            <div class="modal-media"><img id="modalImage" src="" alt=""></div>
+            <div class="modal-meta">
+                <h2 id="modalName"></h2>
+                <div id="modalDesc" class="product-text"></div>
+                <div style="margin-top:12px; font-weight:700;" id="modalPrice"></div>
+                <div class="sizes" style="margin-top:12px">
+                    <div style="font-weight:700; margin-bottom:6px">Tamaños</div>
+                    <label><input type="radio" name="modalSize" value="Pequeño" checked> Pequeño</label>
+                    <label><input type="radio" name="modalSize" value="Mediano"> Mediano</label>
+                    <label><input type="radio" name="modalSize" value="Grande"> Grande</label>
+                </div>
+                <div class="extras" style="margin-top:12px">
+                    <div style="font-weight:700; margin-bottom:6px">Extras</div>
+                    <label><input type="checkbox" value="Leche Extra"> Leche Extra</label>
+                    <label><input type="checkbox" value="Crema"> Crema</label>
+                    <label><input type="checkbox" value="Jarabe"> Jarabe</label>
+                </div>
+                <div style="margin-top:12px">Cantidad: <input id="modalQty" type="number" value="1" min="1" style="width:70px; padding:6px; border-radius:6px; border:1px solid #e6d6c1"></div>
+                <div class="modal-actions">
+                    <button class="btn-clear" onclick="closeProductModal()">Cancelar</button>
+                    <button class="btn-main" id="modalAddBtn">Agregar al carrito</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+function toggleNav() {
+    document.getElementById("navSide").classList.toggle("open");
+}
+
+// Oculta todas las secciones principales para evitar solapamientos
+function hideAllSections(){
+    const ids = ['heroSection','menuSection','hotDrinksSection','coldDrinksSection','dessertsSection','promotionsSection','clienteVipSection','gallerySection','aboutSection'];
+    ids.forEach(id=>{ const el = document.getElementById(id); if(el) el.style.display = 'none'; });
+    // quitar modo lista al ocultar secciones
+    clearListMode();
+}
+
+// Remove list-mode when hiding sections
+function clearListMode(){ document.body.classList.remove('list-mode'); }
+
+function showMenu() {
+
+    hideAllSections();
+    const menu = document.getElementById("menuSection"); if(menu) menu.style.display = 'block';
+    if(document.getElementById("navSide")) document.getElementById("navSide").classList.remove("open");
+    if(document.getElementById("navInicio")) document.getElementById("navInicio").style.display = 'block';
+    setLogoAbsolute(true);
+    setIconsVisible(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showHero() {
+
+    hideAllSections();
+    const hero = document.getElementById("heroSection"); if(hero) hero.style.display = 'flex';
+    if(document.getElementById("navInicio")) document.getElementById("navInicio").style.display = 'none';
+    setLogoAbsolute(false);
+    setIconsVisible(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Helper: alterna si el logo es absoluto (se desplaza) o fijo
+function setLogoAbsolute(isAbsolute){
+    const logo = document.querySelector('.logo');
+    if(!logo) return;
+    // Mantener logo en la misma posición (como en la página de inicio).
+    // No aplicar la clase 'absolute' en subpáginas para evitar centrar el logo.
+    logo.classList.remove('absolute');
+}
+
+function setIconsVisible(isVisible){
+    const icons = document.querySelector('.icons');
+    if(!icons) return;
+    icons.classList.toggle('hidden', !isVisible);
+}
+
+// Helper para limpiar hash de la URL (evita saltos no deseados a secciones)
+function clearHash(){
+    if(window.location.hash){
+        history.replaceState(null, null, window.location.pathname + window.location.search);
+    }
+}
+
+function showHotDrinks() {
+
+    hideAllSections();
+    const s = document.getElementById("hotDrinksSection"); if(s) s.style.display = 'block';
+    document.body.classList.add('list-mode');
+    setLogoAbsolute(true);
+    setIconsVisible(false);
+    clearHash();
+    window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+
+function showColdDrinks() {
+
+    hideAllSections();
+    const s = document.getElementById("coldDrinksSection"); if(s) s.style.display = 'block';
+    document.body.classList.add('list-mode');
+    setLogoAbsolute(true);
+    setIconsVisible(false);
+    clearHash();
+    window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function showDesserts() {
+
+    hideAllSections();
+    const s = document.getElementById("dessertsSection"); if(s) s.style.display = 'block';
+    document.body.classList.add('list-mode');
+    setLogoAbsolute(true);
+    setIconsVisible(false);
+    clearHash();
+    window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+// Cerrar menú lateral al hacer clic fuera
+document.addEventListener("click", function(event) {
+
+    const nav = document.getElementById("navSide");
+    const btn = document.querySelector(".menu-trigger");
+
+    if (
+        nav && nav.classList.contains("open") &&
+        !nav.contains(event.target) &&
+        !btn.contains(event.target)
+    ) {
+        nav.classList.remove("open");
+    }
+});
+
+// Cerrar carrito al hacer clic fuera del panel o del botón del carrito
+document.addEventListener("click", function(event) {
+    const cart = document.getElementById('cartPanel');
+    const cartBtn = document.getElementById('cartBtn');
+    if(!cart) return;
+    const isOpen = cart.style.display === 'block';
+    if(!isOpen) return;
+    // si existe una bandera temporal (acción interna como eliminar/editar), no cerrar
+    if(window.__lukca_keepCartOpen){
+        return;
+    }
+    // si el clic NO está dentro del panel ni sobre el botón del carrito, ocultar
+    if(!(cart.contains(event.target) || (cartBtn && cartBtn.contains(event.target)))){
+        cart.style.display = 'none';
+    }
+});
+
+// ---------------- PROMOCIONES & ADMIN ----------------
+let adminMode = false;
+let editMode = false;
+
+function showPromotions(){
+    hideAllSections();
+    const s = document.getElementById("promotionsSection"); if(s) s.style.display = 'block';
+    if(document.getElementById("navSide")) document.getElementById("navSide").classList.remove("open");
+    if(document.getElementById("navInicio")) document.getElementById("navInicio").style.display = 'block';
+    loadPromotions();
+    setLogoAbsolute(true);
+    setIconsVisible(false);
+    window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function submitAdminPassword(){
+    const pass = (document.getElementById('adminPassword')||{value:''}).value;
+    if(pass === '123'){
+        localStorage.setItem('administradorActivo','true');
+        activateAdmin();
+        const login = document.getElementById('adminLoginContainer'); if(login){ login.style.display = 'none'; }
+        showToast('Modo administrativo activado');
+    } else {
+        showToast('Contraseña incorrecta');
+    }
+}
+
+function activateAdmin(){
+    adminMode = true;
+    // ocultar el formulario de contraseña una vez autenticado
+    const login = document.getElementById('adminLoginContainer'); if(login){ login.style.display = 'none'; }
+    // mostrar elementos admin en DOM
+    document.querySelectorAll('.admin-only').forEach(el=> el.style.display = 'block');
+    // construir submenú admin (anidado dentro del menú) y mostrarlo
+    const container = document.getElementById('adminMenuContainer');
+    if(container){
+        container.innerHTML = `
+            <div style="display:flex; flex-direction:column; gap:6px; padding-left:8px">
+                <a href="#" onclick="(function(e){e.preventDefault(); showAdminVip();})(event)">Tarjeta de Fidelización</a>
+                <a href="#" onclick="(function(e){e.preventDefault(); toggleEditMode();})(event)">Modo de edición</a>
+                <a href="#" onclick="(function(e){e.preventDefault(); logoutAdmin();})(event)" style="color:#b33">Cerrar sesión</a>
+            </div>`;
+        container.style.display = 'block';
+    }
+}
+
+function logoutAdmin(){
+    if(!confirm('¿Deseas salir del modo administrativo?')) return;
+    localStorage.removeItem('administradorActivo');
+    adminMode = false;
+    editMode = false;
+    const container = document.getElementById('adminMenuContainer'); if(container){ container.innerHTML = ''; container.style.display = 'none'; }
+    document.querySelectorAll('.product-name, .product-text, .promo-title, .promo-desc').forEach(el=> el.contentEditable=false);
+    const adminSection = document.getElementById('adminVipSection'); if(adminSection && adminSection.style.display==='block'){ showHero(); }
+    showToast('Sesión administrativa cerrada');
+}
+
+// asignar click al enlace del menú administrativo
+document.addEventListener('DOMContentLoaded', function(){
+    const link = document.getElementById('adminLink'); if(link) link.addEventListener('click', function(e){
+        e.preventDefault();
+        const active = localStorage.getItem('administradorActivo')==='true';
+        const login = document.getElementById('adminLoginContainer');
+        const menu = document.getElementById('adminMenuContainer');
+        if(active){
+            if(menu){
+                menu.style.display = menu.style.display==='block' ? 'none' : 'block';
+            }
+            if(login){ login.style.display = 'none'; }
+        } else {
+            if(login){ login.style.display = login.style.display==='block' ? 'none' : 'block'; }
+            if(menu){ menu.style.display = 'none'; }
+        }
+    });
+    // si ya hay sesión activa en localStorage, activar UI
+    if(localStorage.getItem('administradorActivo')==='true'){
+        activateAdmin();
+    }
+});
+
+function showAdminSection(){
+    // redirigir a la sección de promociones y activar admin UI
+    showPromotions();
+    activateAdmin();
+}
+
+function showClienteVIP(){
+    hideAllSections();
+    const s = document.getElementById("clienteVipSection"); if(s) s.style.display = 'block';
+    if(document.getElementById("navSide")) document.getElementById("navSide").classList.remove("open");
+    if(document.getElementById("navInicio")) document.getElementById("navInicio").style.display = 'block';
+    setLogoAbsolute(true);
+    setIconsVisible(false);
+    resetFidelidadView();
+    window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function openCreateCard(){
+    document.getElementById('fidelidadIntro').style.display = 'none';
+    document.getElementById('fidelidadCreate').style.display = 'block';
+    document.getElementById('fidelidadConsult').style.display = 'none';
+    document.getElementById('fidelidadCardView').style.display = 'none';
+    document.getElementById('fidelidadCreateError').innerText = '';
+}
+
+function openConsultCard(){
+    document.getElementById('fidelidadIntro').style.display = 'none';
+    document.getElementById('fidelidadCreate').style.display = 'none';
+    document.getElementById('fidelidadConsult').style.display = 'block';
+    document.getElementById('fidelidadCardView').style.display = 'none';
+    document.getElementById('fidelidadConsultError').innerText = '';
+}
+
+function resetFidelidadView(){
+    const intro = document.getElementById('fidelidadIntro');
+    const create = document.getElementById('fidelidadCreate');
+    const consult = document.getElementById('fidelidadConsult');
+    const card = document.getElementById('fidelidadCardView');
+    if(intro) intro.style.display = 'block';
+    if(create) create.style.display = 'none';
+    if(consult) consult.style.display = 'none';
+    if(card) card.style.display = 'none';
+    document.getElementById('createName').value = '';
+    document.getElementById('createCarnet').value = '';
+    document.getElementById('createPhone').value = '';
+    document.getElementById('consultCarnet').value = '';
+    document.getElementById('fidelidadCreateError').innerText = '';
+    document.getElementById('fidelidadConsultError').innerText = '';
+}
+
+function createClientCard(){
+    const name = (document.getElementById('createName')||{}).value.trim();
+    const carnet = (document.getElementById('createCarnet')||{}).value.trim();
+    const phone = (document.getElementById('createPhone')||{}).value.trim();
+    const errorEl = document.getElementById('fidelidadCreateError');
+    if(errorEl) errorEl.innerText = '';
+    if(!name){ if(errorEl) errorEl.innerText = 'Escribe tu nombre completo.'; return; }
+    if(!carnet){ if(errorEl) errorEl.innerText = 'Escribe el número de carnet.'; return; }
+    if(!phone){ if(errorEl) errorEl.innerText = 'Escribe tu número de celular.'; return; }
+    const clients = getVipClients();
+    if(clients[carnet]){ if(errorEl) errorEl.innerText = 'Ya existe una tarjeta con este número de carnet.'; return; }
+    const client = { name, carnet, phone, stamps:0, history:[] };
+    clients[carnet] = client;
+    saveVipClients(clients);
+    renderFidelidadCard(client);
+}
+
+function consultClientCard(){
+    const carnet = (document.getElementById('consultCarnet')||{}).value.trim();
+    const errorEl = document.getElementById('fidelidadConsultError');
+    if(errorEl) errorEl.innerText = '';
+    if(!carnet){ if(errorEl) errorEl.innerText = 'Escribe el número de carnet.'; return; }
+    const clients = getVipClients();
+    const client = clients[carnet];
+    if(!client){ if(errorEl) errorEl.innerText = 'No encontramos una tarjeta con este número de carnet. Usa Crear mi tarjeta para registrarte.'; return; }
+    renderFidelidadCard(client);
+}
+
+function renderFidelidadCard(client){
+    document.getElementById('fidelidadIntro').style.display = 'none';
+    document.getElementById('fidelidadCreate').style.display = 'none';
+    document.getElementById('fidelidadConsult').style.display = 'none';
+    document.getElementById('fidelidadCardView').style.display = 'block';
+    document.getElementById('cardName').innerText = client.name;
+    document.getElementById('cardCarnet').innerText = 'Carnet: ' + client.carnet;
+    document.getElementById('cardPhone').innerText = 'Celular: ' + client.phone;
+    document.getElementById('fidelidadStampCount').innerText = `${client.stamps || 0} / 10`;
+    renderFidelidadStamps(client.stamps || 0);
+    const benefitEl = document.getElementById('fidelidadBeneficio');
+    if(benefitEl){
+        if(client.stamps >= 10){
+            benefitEl.innerText = '¡Felicidades! Has completado tus 10 sellos. Tu café gratis está disponible.';
+        } else {
+            benefitEl.innerText = `Te faltan ${10 - (client.stamps || 0)} sellos para obtener tu café gratis.`;
+        }
+    }
+    renderFidelidadHistory(client.history || []);
+}
+
+function renderFidelidadStamps(stamps){
+    const container = document.getElementById('fidelidadStamps');
+    if(!container) return;
+    container.innerHTML = '';
+    const filled = Math.max(0, Math.min(10, stamps));
+    for(let i=0;i<10;i++){ const dot = document.createElement('div'); dot.className = 'fidelidad-stamp' + (i<filled ? ' filled' : ''); dot.innerText = i<filled ? '●' : '○'; container.appendChild(dot); }
+}
+
+function renderFidelidadHistory(history){
+    const tbody = document.getElementById('fidelidadHistoryBody');
+    if(!tbody) return;
+    tbody.innerHTML = '';
+    (history||[]).slice().reverse().forEach(record => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${escapeHtml(record.product)}</td><td>${escapeHtml(record.amount)} Bs</td><td>${escapeHtml(record.date)}</td>`;
+        tbody.appendChild(tr);
+    });
+}
+
+function addVipStamp(){
+    const carnet = (document.getElementById('vipCarnetInput')||{}).value.trim();
+    const messageEl = document.getElementById('vipAdminConsumptionMessage');
+    if(messageEl) messageEl.innerText = '';
+    if(!carnet){ if(messageEl) messageEl.innerText = 'Busca primero al cliente.'; return; }
+    const clients = getVipClients();
+    const client = clients[carnet];
+    if(!client){ if(messageEl) messageEl.innerText = 'Cliente no encontrado.'; return; }
+    client.stamps = Math.min(10, (client.stamps || 0) + 1);
+    saveVipClients(clients);
+    renderVipClient(client);
+    if(messageEl) messageEl.innerText = 'Sello agregado correctamente.';
+}
+
+function showGallery(){
+    hideAllSections();
+    const s = document.getElementById("gallerySection"); if(s) s.style.display = 'block';
+    if(document.getElementById("navSide")) document.getElementById("navSide").classList.remove("open");
+    if(document.getElementById("navInicio")) document.getElementById("navInicio").style.display = 'block';
+    setLogoAbsolute(true);
+    setIconsVisible(false);
+    clearHash();
+    window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function showAbout(){
+    hideAllSections();
+    const s = document.getElementById("aboutSection"); if(s) s.style.display = 'block';
+    if(document.getElementById("navSide")) document.getElementById("navSide").classList.remove("open");
+    if(document.getElementById("navInicio")) document.getElementById("navInicio").style.display = 'block';
+    setLogoAbsolute(true);
+    setIconsVisible(false);
+    clearHash();
+    window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+// ===== LÓGICA DEL CARRITO =====
+const MENU_DATA = {
+    hot1: { id:'hot1', name:'Café Americano', price:10, img:'icono_cafe.jpg' },
+    hot2: { id:'hot2', name:'Capuccino', price:15, img:'icono_cafe.jpg' },
+    hot3: { id:'hot3', name:'Latte', price:14, img:'icono_cafe.jpg' },
+    cold1: { id:'cold1', name:'Frappuccino', price:18, img:'icono_frio.jpg' },
+    cold2: { id:'cold2', name:'Jugo Natural', price:12, img:'icono_frio.jpg' },
+    cold3: { id:'cold3', name:'Milkshake', price:16, img:'icono_frio.jpg' },
+    des1: { id:'des1', name:'Torta de Chocolate', price:20, img:'icono_postre.jpg' },
+    des2: { id:'des2', name:'Cheesecake', price:22, img:'icono_postre.jpg' },
+    des3: { id:'des3', name:'Brownie', price:12, img:'icono_postre.jpg' }
+};
+
+const WHATSAPP_CAFETERIA = '59172477437';
+const CAFE_ADDRESS = 'Oruro, Bolivia';
+const COSTO_DELIVERY = 5;
+let CART = [];
+let checkoutState = { step:1, type:'delivery', name:'', phone:'', address:'', reference:'' };
+
+function changeQty(id, delta){
+    const input = document.getElementById('qty-'+id);
+    if(!input) return;
+    let q = parseInt(input.value) || 1;
+    q += delta;
+    if(q < 1) q = 1;
+    input.value = q;
+}
+
+function addToCart(id){
+    const input = document.getElementById('qty-'+id);
+    let qty = input ? parseInt(input.value) || 1 : 1;
+    const item = MENU_DATA[id];
+    if(!item) return;
+    const existing = CART.find(c => c.id === id);
+    if(existing){ existing.qty += qty; }
+    else { CART.push({ id:item.id, name:item.name, price:item.price, qty, img: item.img }); }
+    renderCart();
+    showToast(item.name + ' x' + qty + ' añadido');
+}
+
+function renderCart(){
+    const container = document.getElementById('cartItems');
+    const emptyEl = document.getElementById('cartEmpty');
+    const countEl = document.getElementById('cartCount');
+    const totalEl = document.getElementById('cartTotal');
+    container.innerHTML = '';
+    let total = 0;
+    if(CART.length === 0){
+        emptyEl.style.display = 'block';
+    } else {
+        emptyEl.style.display = 'none';
+        CART.forEach(ci => {
+            const itemTotal = ci.price * ci.qty;
+            const div = document.createElement('div');
+            div.className = 'cart-item';
+            div.innerHTML = `
+                <img src="imagenes/${ci.img || 'icono_cafe.jpg'}" alt="${escapeHtml(ci.name)}" />
+                <div class="cart-item-info">
+                    <div class="cart-item-name">${escapeHtml(ci.name)}</div>
+                    ${ci.size ? `<div class="cart-item-detail">Tamaño: ${escapeHtml(ci.size)}</div>` : ''}
+                    ${ci.extras ? `<div class="cart-item-detail">${escapeHtml(ci.extras)}</div>` : ''}
+                    <div class="cart-item-price">${ci.price} Bs c/u</div>
+                    <div class="cart-item-subtotal">Subtotal: ${itemTotal} Bs</div>
+                </div>
+                <div class="cart-item-actions">
+                    <div class="cart-item-controls">
+                        <button type="button" onclick="adjustCartQty('${ci.id}', -1)">-</button>
+                        <input type="number" min="1" value="${ci.qty}" onchange="updateQtyInCart('${ci.id}', this.value)">
+                        <button type="button" onclick="adjustCartQty('${ci.id}', 1)">+</button>
+                    </div>
+                    <button class="btn-delete" title="Eliminar" aria-label="Eliminar" onclick="removeFromCart('${ci.id}')"><i class="fas fa-trash"></i></button>
+                </div>`;
+            container.appendChild(div);
+            total += itemTotal;
+        });
+    }
+    countEl.innerText = CART.reduce((sum, item) => sum + item.qty, 0);
+    totalEl.innerText = total + ' Bs';
+    try{ localStorage.setItem('lukca_cart', JSON.stringify(CART)); } catch(e){}
+}
+
+function adjustCartQty(id, delta){
+    const item = CART.find(i => i.id === id);
+    if(!item) return;
+    item.qty = Math.max(1, item.qty + delta);
+    renderCart();
+}
+
+function removeFromCart(id){
+    try{ window.__lukca_keepCartOpen = true; }catch(e){}
+    CART = CART.filter(i => i.id !== id);
+    renderCart();
+    showToast('Artículo eliminado');
+    setTimeout(() => { try{ window.__lukca_keepCartOpen = false; }catch(e){} }, 120);
+}
+
+function updateQtyInCart(id, value){
+    const q = Math.max(1, parseInt(value) || 1);
+    const it = CART.find(i => i.id === id);
+    if(it){
+        try{ window.__lukca_keepCartOpen = true; }catch(e){}
+        it.qty = q;
+        renderCart();
+        setTimeout(() => { try{ window.__lukca_keepCartOpen = false; }catch(e){} }, 120);
+    }
+}
+
+
+function toggleCart(){
+    const panel = document.getElementById('cartPanel');
+    if(!panel) return;
+    panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+}
+
+function clearCart(){ CART = []; renderCart(); }
+
+function openCheckout(){
+    if(CART.length === 0){ showToast('El carrito está vacío'); return; }
+    checkoutState.step = 1;
+    if(!checkoutState.type) checkoutState.type = 'delivery';
+    renderCheckoutStep();
+    const overlay = document.getElementById('checkoutOverlay');
+    if(overlay) overlay.style.display = 'flex';
+}
+
+function closeCheckout(){
+    const overlay = document.getElementById('checkoutOverlay');
+    if(overlay) overlay.style.display = 'none';
+}
+
+function setCheckoutType(type){
+    checkoutState.type = type;
+    document.getElementById('pickupOption').classList.toggle('selected', type === 'pickup');
+    document.getElementById('deliveryOption').classList.toggle('selected', type === 'delivery');
+    const title = document.getElementById('checkoutTitle');
+    const subtitle = document.getElementById('checkoutSubtitle');
+    if(type === 'pickup'){
+        if(title) title.innerText = 'Datos para recoger';
+        if(subtitle) subtitle.innerText = 'Sólo necesitamos tu nombre y celular para preparar tu pedido.';
+    } else {
+        if(title) title.innerText = 'Datos de entrega';
+        if(subtitle) subtitle.innerText = 'Completa la dirección para recibir el pedido en casa.';
+    }
+    updateCheckoutFormVisibility();
+}
+
+function updateCheckoutFormVisibility(){
+    const deliverySection = document.getElementById('deliveryFields');
+    const pickupInfo = document.getElementById('checkoutPickupInfo');
+    if(!deliverySection || !pickupInfo) return;
+    if(checkoutState.type === 'delivery'){
+        deliverySection.style.display = 'block';
+        pickupInfo.style.display = 'none';
+    } else {
+        deliverySection.style.display = 'none';
+        pickupInfo.style.display = 'block';
+    }
+}
+
+function goToCheckoutStep(step){
+    checkoutState.step = step;
+    renderCheckoutStep();
+}
+
+function saveCheckoutField(key, value){
+    checkoutState[key] = value;
+}
+
+function renderCheckoutStep(){
+    const overlay = document.getElementById('checkoutOverlay');
+    if(!overlay) return;
+    overlay.querySelectorAll('.checkout-step').forEach(stepEl => {
+        stepEl.classList.toggle('active', stepEl.dataset.step === String(checkoutState.step));
+    });
+    const stepNumber = document.getElementById('checkoutStepNumber');
+    if(stepNumber) stepNumber.innerText = checkoutState.step;
+    document.getElementById('pickupOption').classList.toggle('selected', checkoutState.type === 'pickup');
+    document.getElementById('deliveryOption').classList.toggle('selected', checkoutState.type === 'delivery');
+    const nameInput = document.getElementById('checkoutName');
+    if(nameInput) nameInput.value = checkoutState.name || '';
+    const phoneInput = document.getElementById('checkoutPhone');
+    if(phoneInput) phoneInput.value = checkoutState.phone || '';
+    const addressInput = document.getElementById('checkoutAddress');
+    if(addressInput) addressInput.value = checkoutState.address || '';
+    const referenceInput = document.getElementById('checkoutReference');
+    if(referenceInput) referenceInput.value = checkoutState.reference || '';
+    updateCheckoutFormVisibility();
+    if(checkoutState.step === 3){ updateCheckoutSummary(); }
+    if(checkoutState.step === 4){ renderConfirmationDetails(); }
+}
+
+function confirmCheckoutStep2(){
+    const errorEl = document.getElementById('checkoutStepError');
+    if(errorEl) errorEl.innerText = '';
+    if(CART.length === 0){ showToast('El carrito está vacío'); closeCheckout(); return; }
+    if(!checkoutState.name.trim()){
+        if(errorEl) errorEl.innerText = 'Escribe tu nombre completo.';
+        return;
+    }
+    if(!checkoutState.phone.trim()){
+        if(errorEl) errorEl.innerText = 'Escribe tu número de celular.';
+        return;
+    }
+    if(checkoutState.type === 'delivery' && !checkoutState.address.trim()){
+        if(errorEl) errorEl.innerText = 'Escribe la dirección de entrega.';
+        return;
+    }
+    goToCheckoutStep(3);
+}
+
+function updateCheckoutSummary(){
+    const itemsContainer = document.getElementById('checkoutSummaryItems');
+    const subtotalEl = document.getElementById('checkoutSubtotalText');
+    const deliveryRow = document.getElementById('checkoutDeliveryRow');
+    const deliveryText = document.getElementById('checkoutDeliveryText');
+    const totalEl = document.getElementById('checkoutTotalText');
+    const paymentMethod = document.getElementById('checkoutPaymentMethodText');
+    if(!itemsContainer || !subtotalEl || !totalEl || !paymentMethod) return;
+    itemsContainer.innerHTML = '';
+    let subtotal = 0;
+    CART.forEach(item => {
+        const itemTotal = item.price * item.qty;
+        const itemEl = document.createElement('div');
+        itemEl.className = 'checkout-summary-item';
+        itemEl.innerHTML = `
+            <div>
+                <div class="summary-name">${escapeHtml(item.name)}</div>
+                <div class="summary-detail">${item.qty} × ${item.price} Bs</div>
+            </div>
+            <div>${itemTotal} Bs</div>`;
+        itemsContainer.appendChild(itemEl);
+        subtotal += itemTotal;
+    });
+    const deliveryCost = checkoutState.type === 'delivery' ? COSTO_DELIVERY : 0;
+    subtotalEl.innerText = subtotal + ' Bs';
+    deliveryText.innerText = deliveryCost + ' Bs';
+    if(deliveryRow) deliveryRow.style.display = checkoutState.type === 'delivery' ? 'flex' : 'none';
+    totalEl.innerText = (subtotal + deliveryCost) + ' Bs';
+    paymentMethod.innerText = checkoutState.type === 'delivery' ? 'Pago al recibir' : 'Pago al recoger';
+}
+
+function confirmOrder(){
+    const errorEl = document.getElementById('checkoutSummaryError');
+    if(errorEl) errorEl.innerText = '';
+    if(CART.length === 0){ showToast('El carrito está vacío'); closeCheckout(); return; }
+    const whatsappUrl = buildWhatsAppUrl();
+    if(whatsappUrl){ window.open(whatsappUrl, '_blank'); }
+    goToCheckoutStep(4);
+}
+
+function buildWhatsAppUrl(){
+    const message = buildWhatsAppMessage();
+    return `https://wa.me/${WHATSAPP_CAFETERIA}?text=${encodeURIComponent(message)}`;
+}
+
+function buildWhatsAppMessage(){
+    const lines = [];
+    lines.push('☕ NUEVO PEDIDO - LUCCA CAFETERÍA');
+    lines.push('');
+    lines.push(checkoutState.type === 'delivery' ? '🛵 Tipo: DELIVERY' : '📍 TIPO: RECOGER EN CAFETERÍA');
+    lines.push('');
+    lines.push('👤 Cliente:');
+    lines.push(checkoutState.name.trim());
+    lines.push('');
+    lines.push('📱 Celular:');
+    lines.push(checkoutState.phone.trim());
+    lines.push('');
+    lines.push('📦 PEDIDO:');
+    CART.forEach(item => {
+        lines.push(`• ${item.name} × ${item.qty} — ${item.price * item.qty} Bs`);
+    });
+    const subtotal = CART.reduce((sum, item) => sum + item.price * item.qty, 0);
+    if(checkoutState.type === 'delivery'){
+        lines.push('');
+        lines.push(`💰 Subtotal: ${subtotal} Bs`);
+        lines.push(`🛵 Delivery: ${COSTO_DELIVERY} Bs`);
+        lines.push(`💵 TOTAL: ${subtotal + COSTO_DELIVERY} Bs`);
+        lines.push('');
+        lines.push('💳 MÉTODO DE PAGO:');
+        lines.push('Pago al recibir');
+        lines.push('');
+        lines.push('📍 DIRECCIÓN:');
+        lines.push(checkoutState.address.trim());
+        if(checkoutState.reference.trim()){
+            lines.push('');
+            lines.push('📌 REFERENCIA:');
+            lines.push(checkoutState.reference.trim());
+        }
+    } else {
+        lines.push('');
+        lines.push(`💰 TOTAL: ${subtotal} Bs`);
+        lines.push('');
+        lines.push('💳 MÉTODO DE PAGO:');
+        lines.push('Pago al recoger');
+        lines.push('');
+        lines.push('📍 RECOGER EN:');
+        lines.push('LUCCA CAFETERÍA');
+    }
+    return lines.join('\n');
+}
+
+function renderConfirmationDetails(){
+    const messageEl = document.getElementById('checkoutConfirmMessage');
+    const detailEl = document.getElementById('checkoutConfirmDetails');
+    if(messageEl){
+        messageEl.innerText = checkoutState.type === 'delivery'
+            ? 'Tu pedido fue enviado a la cafetería. Tiempo estimado: 30–45 min'
+            : 'Tu pedido fue enviado a la cafetería. Puedes pasar a recogerlo cuando esté listo.';
+    }
+    if(detailEl){
+        detailEl.innerHTML = checkoutState.type === 'delivery'
+            ? `<strong>Dirección:</strong> ${escapeHtml(checkoutState.address)}<br><strong>Tiempo estimado:</strong> 30–45 min`
+            : `<strong>Dirección:</strong> ${escapeHtml(CAFE_ADDRESS)}<br><strong>Tiempo estimado:</strong> 20 min`;
+    }
+}
+
+function finishCheckout(){
+    closeCheckout();
+    showHero();
+    clearCart();
+}
+
+function showToast(msg, ms=2200){ const t = document.getElementById('toast'); if(!t) return; t.innerText = msg; t.style.display = 'block'; setTimeout(()=>{ t.style.display='none'; }, ms); }
+
+// Mostrar/ocultar fotos extra en la galería
+function mostrarFotos(){
+    const fotos = document.getElementById('masFotos');
+    const extras = document.getElementById('fotosExtras');
+    const boton = document.getElementById('btnFotos');
+    if(!fotos || !boton) return;
+    // alternar visibilidad de bloques extra
+    if(fotos.classList.contains('oculto')){
+        fotos.classList.remove('oculto');
+        fotos.classList.add('showing');
+        if(extras){ extras.classList.remove('oculto'); extras.classList.add('showing'); }
+        boton.innerText = 'Ocultar fotos ←';
+    } else {
+        fotos.classList.remove('showing');
+        fotos.classList.add('oculto');
+        if(extras){ extras.classList.remove('showing'); extras.classList.add('oculto'); }
+        boton.innerText = 'Ver más fotos →';
+    }
+    // Llevar la vista a la galería cuando se muestran las fotos
+    if(!fotos.classList.contains('oculto')){
+        const rect = document.getElementById('gallerySection').getBoundingClientRect();
+        const top = window.pageYOffset + rect.top - 20;
+        window.scrollTo({ top, behavior: 'smooth' });
+    }
+}
+
+// Lightbox: abrir/cerrar imagen en modal (ligero)
+function openLightbox(src, alt){
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lbImage');
+    const cap = document.getElementById('lbCaption');
+    if(!lb || !img) return;
+    img.src = src;
+    img.alt = alt || '';
+    cap.innerText = alt || '';
+    lb.classList.remove('oculto');
+    lb.setAttribute('aria-hidden','false');
+}
+
+function closeLightbox(){
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lbImage');
+    if(!lb) return;
+    lb.classList.add('oculto');
+    lb.setAttribute('aria-hidden','true');
+    if(img) img.src = '';
+}
+
+function updateNavInicioVisibility(onHome){
+    document.getElementById("navInicio").style.display = onHome ? 'none' : 'block';
+}
+
+// Datos por defecto
+const defaultPromotions = [
+    { title: '2x1 en Capuccino', desc: 'Días festivos', img: 'imagenes/icono_cafe.jpg' },
+    { title: 'Postre gratis', desc: 'Promociones válidas de Lunes a Viernes', img: 'imagenes/icono_postre.jpg' },
+    { title: 'Frappes al 20%', desc: 'Promoción de la semana', img: 'imagenes/icono_frio.jpg' }
+];
+
+function loadPromotions(){
+    const data = localStorage.getItem('lukca_promotions');
+    let promos = data ? JSON.parse(data) : defaultPromotions;
+    renderPromotions(promos);
+}
+
+function savePromotions(promos){
+    localStorage.setItem('lukca_promotions', JSON.stringify(promos));
+}
+
+function renderPromotions(promos){
+    const grid = document.getElementById('promotionsGrid');
+    grid.innerHTML = '';
+    promos.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'promo-card';
+        card.innerHTML = `
+            <img src="${p.img}" alt="${escapeHtml(p.title)}" onerror="this.style.opacity=0.6">
+            <h3 class="promo-title" data-idx="${idx}">${escapeHtml(p.title)}</h3>
+            <p class="promo-desc" data-idx="${idx}">${escapeHtml(p.desc)}</p>
+            <div class="promo-controls">
+                <label class="admin-edit" style="cursor:pointer; background:#d2a679; color:white; padding:6px 8px; border-radius:6px;">Seleccionar imagen<input type=file accept="image/*" data-idx="${idx}"></label>
+                <button class="admin-edit" data-idx="${idx}" style="background:#2c1b12;color:white;padding:6px 8px;border-radius:6px;">Guardar</button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+
+    // Añadir listeners si adminMode
+    if(adminMode){ enableEditing(); }
+}
+
+function enableEditing(){
+    document.querySelectorAll('.admin-edit').forEach(el=> el.style.display='inline-block');
+    document.querySelectorAll('.promo-title, .promo-desc').forEach(el=> el.contentEditable = true);
+
+    document.querySelectorAll('input[type=file]').forEach(input => {
+        input.addEventListener('change', function(e){
+            const idx = this.dataset.idx;
+            const file = this.files[0];
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev){
+                const promos = JSON.parse(localStorage.getItem('lukca_promotions') || JSON.stringify(defaultPromotions));
+                promos[idx].img = ev.target.result;
+                savePromotions(promos);
+                renderPromotions(promos);
+            }
+            reader.readAsDataURL(file);
+        });
+    });
+
+    document.querySelectorAll('.promo-card .admin-edit[data-idx]').forEach(btn=>{
+        btn.addEventListener('click', function(){
+            const idx = this.dataset.idx;
+            const promos = JSON.parse(localStorage.getItem('lukca_promotions') || JSON.stringify(defaultPromotions));
+            const titleEl = document.querySelector('.promo-title[data-idx="'+idx+'"]');
+            const descEl = document.querySelector('.promo-desc[data-idx="'+idx+'"]');
+            promos[idx].title = titleEl.innerText.trim();
+            promos[idx].desc = descEl.innerText.trim();
+            savePromotions(promos);
+            renderPromotions(promos);
+            alert('Promoción guardada');
+        });
+    });
+}
+
+// ===== ADMIN: Gestión Cliente VIP =====
+function showAdminVip(){
+    if(!adminMode){ showToast('Acceso denegado'); return; }
+    hideAllSections();
+    const s = document.getElementById('adminVipSection'); if(s) s.style.display = 'block';
+    if(document.getElementById('navSide')) document.getElementById('navSide').classList.remove('open');
+    if(document.getElementById('navInicio')) document.getElementById('navInicio').style.display = 'block';
+    setLogoAbsolute(true);
+    setIconsVisible(false);
+    const sel = document.getElementById('vipProductSelect'); if(sel){ sel.innerHTML=''; Object.values(MENU_DATA).forEach(p=>{ const opt = document.createElement('option'); opt.value = p.name; opt.innerText = p.name; sel.appendChild(opt); }); }
+    document.getElementById('vipCarnetInput').value = '';
+    document.getElementById('vipClientInfo').style.display = 'none';
+    document.getElementById('vipAdminActions').style.display = 'none';
+    document.getElementById('vipAdminConsumptionMessage').innerText = '';
+    document.getElementById('vipSearchMessage').innerText = '';
+    window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function exitAdminVip(){
+    const s = document.getElementById('adminVipSection'); if(s) s.style.display = 'none';
+    // mantener modo admin activo
+    showMenu();
+}
+
+function getVipClients(){
+    try{
+        const data = localStorage.getItem('lukca_fidelidad_clients');
+        if(data){ return JSON.parse(data); }
+        const legacy = localStorage.getItem('lukca_vip_clients');
+        if(legacy){
+            const parsed = JSON.parse(legacy || '{}');
+            localStorage.setItem('lukca_fidelidad_clients', JSON.stringify(parsed));
+            localStorage.removeItem('lukca_vip_clients');
+            return parsed;
+        }
+        return {};
+    } catch(e){ return {}; }
+}
+
+function saveVipClients(obj){ localStorage.setItem('lukca_fidelidad_clients', JSON.stringify(obj)); }
+
+function ensureSampleClient(){
+    return;
+}
+
+function searchVipClient(){
+    const messageEl = document.getElementById('vipSearchMessage');
+    if(messageEl) messageEl.innerText = '';
+    const val = (document.getElementById('vipCarnetInput')||{value:''}).value.trim();
+    if(!val){ if(messageEl) messageEl.innerText = 'Escribe el número de carnet para buscar.'; return; }
+    const clients = getVipClients();
+    const client = clients[val];
+    if(!client){
+        if(messageEl) messageEl.innerText = 'No encontramos una tarjeta con este número de carnet.';
+        document.getElementById('vipClientInfo').style.display='none';
+        renderVipHistory([]);
+        document.getElementById('vipAdminActions').style.display = 'none';
+        return;
+    }
+    renderVipClient(client);
+    if(messageEl) messageEl.innerText = '';
+}
+
+function renderVipClient(client){
+    document.getElementById('vipClientInfo').style.display='block';
+    document.getElementById('vipName').innerText = client.name;
+    document.getElementById('vipCarnet').innerText = 'Carnet: ' + client.carnet;
+    document.getElementById('vipPhone').innerText = 'Teléfono: ' + (client.phone||'');
+    document.getElementById('vipStampCounter').innerText = (client.stamps||0) + '/10';
+    document.getElementById('vipAdminActions').style.display = adminMode ? 'block' : 'none';
+    const stampsEl = document.getElementById('vipStamps'); stampsEl.innerHTML='';
+    const filled = Math.max(0, Math.min(10, client.stamps||0));
+    for(let i=0;i<10;i++){
+        const d = document.createElement('div');
+        d.style.width='44px'; d.style.height='44px'; d.style.borderRadius='50%'; d.style.display='flex'; d.style.alignItems='center'; d.style.justifyContent='center';
+        d.style.border='2px dashed #d2a679';
+        if(i<filled){ d.style.background='#4b2b1a'; d.style.color='#fff'; d.innerText='●'; }
+        else { d.style.background='#fff'; d.style.color='#d2a679'; d.innerText='○'; }
+        stampsEl.appendChild(d);
+    }
+    renderVipHistory(client.history||[]);
+}
+
+function renderVipHistory(history){
+    const tb = document.querySelector('#vipHistoryTable tbody'); if(!tb) return; tb.innerHTML='';
+    (history||[]).slice().reverse().forEach(h=>{
+        const tr = document.createElement('tr'); tr.innerHTML = `<td style="padding:6px 8px">${h.date}</td><td style="padding:6px 8px">${h.product}</td><td style="padding:6px 8px">${h.amount} Bs</td>`; tb.appendChild(tr);
+    });
+}
+
+function addVipConsumption(){
+    const carnet = (document.getElementById('vipCarnetInput')||{value:''}).value.trim();
+    const messageEl = document.getElementById('vipAdminConsumptionMessage');
+    if(messageEl) messageEl.innerText = '';
+    if(!carnet){ if(messageEl) messageEl.innerText = 'Busca primero al cliente.'; return; }
+    const amount = parseFloat((document.getElementById('vipAmount')||{value:''}).value) || 0;
+    const product = (document.getElementById('vipProductSelect')||{value:''}).value;
+    const date = (document.getElementById('vipDate')||{value: (new Date()).toISOString().slice(0,10)}).value;
+    if(!product || amount <= 0){ if(messageEl) messageEl.innerText = 'Selecciona producto y monto válido.'; return; }
+    const clients = getVipClients();
+    const client = clients[carnet];
+    if(!client){ if(messageEl) messageEl.innerText = 'Cliente no encontrado.'; return; }
+    if(amount > 8){ client.stamps = Math.min(10, (client.stamps||0) + 1); }
+    client.history = client.history || [];
+    client.history.push({ date: date, product: product, amount: amount });
+    clients[carnet] = client;
+    saveVipClients(clients);
+    renderVipClient(client);
+    if(messageEl) messageEl.innerText = 'Consumo registrado correctamente.';
+}
+
+function escapeHtml(str){
+    return String(str).replace(/[&<>\"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[m];});
+}
+
+// ===== MODO EDICIÓN GENERAL (administrador) =====
+function toggleEditMode(){
+    if(!adminMode){ showToast('Activa modo administrativo primero'); return; }
+    editMode = !editMode;
+    const editableSelectors = ['.product-name','.product-text','.product-price','.promo-title','.promo-desc','.page-title','.titulo-sobre'];
+    editableSelectors.forEach(sel=>{ document.querySelectorAll(sel).forEach(el=> el.contentEditable = editMode); });
+    if(editMode){ showToast('Modo edición activado'); }
+    else { saveEdits(); showToast('Modo edición desactivado'); }
+}
+
+
+function saveEdits(){
+    // Guardar nombres y precios de productos
+    const products = {};
+    document.querySelectorAll('.product-card').forEach(card=>{
+        const id = card.dataset.id;
+        if(!id) return;
+        const nameEl = card.querySelector('.product-name');
+        const priceEl = card.querySelector('.product-price');
+        const textEl = card.querySelector('.product-text');
+        products[id] = { name: nameEl ? nameEl.innerText.trim() : '', price: priceEl ? priceEl.innerText.trim() : '', text: textEl ? textEl.innerText.trim() : '' };
+    });
+    try{ localStorage.setItem('lukca_products', JSON.stringify(products)); showToast('Cambios guardados'); }
+    catch(e){ showToast('Error guardando cambios'); }
+}
+
+function applySavedProducts(){
+    try{
+        const saved = JSON.parse(localStorage.getItem('lukca_products')||'{}');
+        Object.keys(saved).forEach(id=>{
+            const card = document.querySelector('.product-card[data-id="'+id+'"]'); if(!card) return;
+            const p = saved[id]; if(p.name){ const ne = card.querySelector('.product-name'); if(ne) ne.innerText = p.name; }
+            if(p.price){ const pe = card.querySelector('.product-price'); if(pe) pe.innerText = p.price; }
+            if(p.text){ const te = card.querySelector('.product-text'); if(te) te.innerText = p.text; }
+        });
+    }catch(e){}
+}
+
+// Al cargar la página
+window.addEventListener('DOMContentLoaded', function(){
+    // ocultar navInicio en inicio
+    if(typeof hideAllSections === 'function') hideAllSections();
+    document.getElementById('navInicio').style.display = 'none';
+    // mostrar hero por defecto
+    const hero = document.getElementById('heroSection'); if(hero) hero.style.display = 'flex';
+    // asegurar que promociones default existan
+    applySavedProducts();
+    ensureSampleClient();
+    if(!localStorage.getItem('lukca_promotions')) savePromotions(defaultPromotions);
+    // cargar carrito si existe
+    try{
+        const saved = localStorage.getItem('lukca_cart');
+        if(saved){ CART = JSON.parse(saved); renderCart(); }
+    } catch(e){}
+    // enlazar lightbox a las imágenes de la galería
+    try{
+        document.querySelectorAll('.galeria-item img').forEach(img=>{
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', function(){ openLightbox(this.src, this.alt); });
+        });
+        const lb = document.getElementById('lightbox');
+        if(lb){
+            lb.addEventListener('click', function(e){ if(e.target === lb) closeLightbox(); });
+            document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeLightbox(); });
+        }
+    } catch(err){}
+    // inicializar filtros y eventos de producto
+    try{ setupFiltersAndDetails(); } catch(e){}
+});
+
+// ---------------- FILTRADO DINÁMICO ----------------
+function setupFiltersAndDetails(){
+    // delegación: manejar clics en sidebars (más robusto)
+    document.addEventListener('click', function(e){
+        const li = e.target.closest('li[data-cat]');
+        if(!li) return;
+        const sidebar = li.closest('.hot-sidebar');
+        if(!sidebar) return;
+        const section = sidebar.closest('section');
+        if(!section) return;
+        const items = Array.from(sidebar.querySelectorAll('li[data-cat]'));
+        items.forEach(x=>x.classList.remove('active'));
+        li.classList.add('active');
+        const cat = (li.dataset.cat||'').toString().trim().toLowerCase();
+        const chosen = cat || 'todas';
+        // feedback visual rápido para confirmar interacción
+        try{ showToast('Filtro: ' + (chosen.charAt(0).toUpperCase() + chosen.slice(1)), 700); } catch(e){}
+        filterProducts(section.id, chosen);
+    });
+
+    // abrir detalle al clicar tarjeta (delegación también)
+    document.addEventListener('click', function(e){
+        const card = e.target.closest('.product-card');
+        if(!card) return;
+        // evitar que click en controles internos (botones) abra modal
+        if(e.target.closest('.qty-controls') || e.target.closest('.add-btn')) return;
+        openProductModal(card);
+    });
+
+    // activar por defecto 'todas' en cada sección que tenga sidebar
+    document.querySelectorAll('section').forEach(section=>{
+        if(section.querySelector('.hot-sidebar')) filterProducts(section.id, 'todas');
+    });
+}
+
+function selectCategory(sectionId, category, button){
+    const section = document.getElementById(sectionId);
+    if(!section) return;
+    const sidebar = section.querySelector('.hot-sidebar');
+    if(sidebar){
+        sidebar.querySelectorAll('li[data-cat]').forEach(item => item.classList.remove('active'));
+        if(button) button.classList.add('active');
+    }
+    try{ showToast('Filtro: ' + (category.charAt(0).toUpperCase() + category.slice(1)), 700); } catch(e){}
+    filterProducts(sectionId, category);
+}
+
+function filterProducts(sectionId, category){
+    const sec = document.getElementById(sectionId);
+    if(!sec) return;
+    const cards = Array.from(sec.querySelectorAll('.product-card'));
+    const catNorm = (category||'todas').toString().trim().toLowerCase();
+    cards.forEach(card=>{
+        const cardCat = (card.dataset.category||'todas').toString().trim().toLowerCase();
+        const shouldShow = (catNorm === 'todas' || catNorm === '' ) ? true : (cardCat === catNorm);
+        if(shouldShow){ showCard(card); }
+        else { hideCard(card); }
+    });
+}
+
+function hideCard(card){
+    if(card.classList.contains('product-hidden')) return;
+    card.classList.add('product-hidden');
+    setTimeout(()=>{ card.style.display = 'none'; }, 340);
+}
+
+function showCard(card){
+    if(!card.classList.contains('product-hidden')){ card.style.display = ''; return; }
+    card.style.display = '';
+    // forzar reflow antes de quitar clase
+    void card.offsetWidth;
+    card.classList.remove('product-hidden');
+}
+
+// ---------------- DETALLE PRODUCTO (MODAL) ----------------
+let currentModalBaseId = null;
+function openProductModal(card){
+    const img = card.querySelector('img');
+    const name = card.querySelector('.product-name') ? card.querySelector('.product-name').innerText : '';
+    const desc = card.querySelector('.product-text') ? card.querySelector('.product-text').innerText : '';
+    const price = card.querySelector('.product-price') ? card.querySelector('.product-price').innerText : '';
+    const modal = document.getElementById('productModal');
+    if(!modal) return;
+    document.getElementById('modalImage').src = img ? img.src : '';
+    document.getElementById('modalName').innerText = name;
+    document.getElementById('modalDesc').innerText = desc;
+    document.getElementById('modalPrice').innerText = price;
+    document.getElementById('modalQty').value = 1;
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden','false');
+    currentModalBaseId = card.dataset.id || null;
+    const addBtn = document.getElementById('modalAddBtn');
+    addBtn.onclick = function(){
+        const qty = parseInt(document.getElementById('modalQty').value) || 1;
+        const size = document.querySelector('input[name="modalSize"]:checked').value;
+        const extras = Array.from(document.querySelectorAll('.extras input:checked')).map(i=>i.value).join(', ');
+        const baseId = currentModalBaseId || ('p'+Date.now());
+        const itemName = name + (size ? (' - '+size) : '') + (extras ? (' ('+extras+')') : '');
+        // crear id único para este item con opciones
+        const uniqueId = baseId + '_' + Math.random().toString(36).substr(2,5);
+        const numericPrice = parseFloat((document.getElementById('modalPrice').innerText||'').replace(/[^\\d\.]/g,'')) || 0;
+        CART.push({ id: uniqueId, name: itemName, price: numericPrice, qty });
+        renderCart();
+        showToast(itemName + ' x' + qty + ' añadido');
+        closeProductModal();
+    };
+}
+
+function closeProductModal(){ const modal = document.getElementById('productModal'); if(!modal) return; modal.style.display='none'; modal.setAttribute('aria-hidden','true'); currentModalBaseId = null; }
+</script>
+
+</body>
+</html>
